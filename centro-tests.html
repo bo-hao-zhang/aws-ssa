@@ -1,0 +1,3708 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centro de Tests – AWS SAA-C03</title>
+  <style>
+    :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --radius-card: 24px;
+      --radius-modal: 26px;
+      --radius-inner: 16px;
+      --radius-btn: 999px;
+      --radius-badge: 999px;
+      --radius-key: 10px;
+      --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #060913;
+      --bg-canvas: linear-gradient(160deg, #050811 0%, #070c18 50%, #0a1020 100%);
+      --orb-1: rgba(10, 132, 255, 0.2);
+      --orb-2: rgba(94, 92, 230, 0.18);
+      --orb-3: rgba(56, 189, 248, 0.12);
+      --orb-4: rgba(79, 70, 229, 0.15);
+
+      --glass-bg: rgba(16, 22, 36, 0.56);
+      --glass-bg-strong: rgba(14, 20, 34, 0.76);
+      --glass-bg-soft: rgba(255, 255, 255, 0.055);
+      --glass-bg-hover: rgba(255, 255, 255, 0.1);
+      --glass-bg-active: rgba(255, 255, 255, 0.14);
+      --glass-input: rgba(6, 10, 20, 0.5);
+
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-border-strong: rgba(255, 255, 255, 0.2);
+      --glass-border-subtle: rgba(255, 255, 255, 0.08);
+
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+      --glass-highlight-soft: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+      --glass-shadow: 0 18px 44px -16px rgba(0, 0, 0, 0.62), 0 4px 16px rgba(0, 0, 0, 0.28);
+      --glass-shadow-sm: 0 8px 24px -10px rgba(0, 0, 0, 0.45);
+      --shadow-modal: 0 32px 80px -16px rgba(0, 0, 0, 0.78), 0 8px 24px rgba(0, 0, 0, 0.4);
+
+      --blur: blur(26px) saturate(180%);
+      --blur-sm: blur(18px) saturate(175%);
+
+      --text: #f5f7fb;
+      --text-secondary: #d7deeb;
+      --text-muted: #9aa7bd;
+      --text-subtle: #78869e;
+
+      --accent: #3b82f6;
+      --accent-2: #6366f1;
+      --accent-hover: #60a5fa;
+      --accent-grad: linear-gradient(135deg, #0a84ff 0%, #5e5ce6 100%);
+      --accent-grad-hover: linear-gradient(135deg, #3b9eff 0%, #7371ff 100%);
+      --accent-bar: linear-gradient(90deg, #0a84ff 0%, #5e5ce6 100%);
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --accent-glass: rgba(59, 130, 246, 0.1);
+      --accent-border: rgba(96, 165, 250, 0.34);
+      --accent-card-border: rgba(96, 165, 250, 0.28);
+      --accent-text: #93c5fd;
+      --accent-fg: #ffffff;
+      --accent-glow: rgba(10, 132, 255, 0.5);
+
+      --success: #30d158;
+      --success-soft: rgba(48, 209, 88, 0.14);
+      --success-glass: rgba(48, 209, 88, 0.09);
+      --success-border: rgba(48, 209, 88, 0.36);
+      --success-text: #6ee7b7;
+
+      --danger: #ff453a;
+      --danger-soft: rgba(255, 69, 58, 0.14);
+      --danger-glass: rgba(255, 69, 58, 0.09);
+      --danger-border: rgba(255, 69, 58, 0.36);
+      --danger-text: #fda4af;
+
+      --dontknow: #8e8cff;
+      --dontknow-soft: rgba(142, 140, 255, 0.16);
+      --dontknow-glass: rgba(142, 140, 255, 0.1);
+      --dontknow-border: rgba(142, 140, 255, 0.38);
+      --dontknow-text: #c7d2fe;
+
+      --code-bg: rgba(8, 12, 24, 0.84);
+      --code-head: rgba(255, 255, 255, 0.05);
+      --code-border: rgba(255, 255, 255, 0.11);
+      --code-text: #e6edf7;
+      --tok-key: #79c0ff;
+      --tok-str: #a5d6ff;
+      --tok-num: #a5b4fc;
+      --tok-kw: #d2a8ff;
+      --tok-punct: #8b949e;
+
+      --backdrop: rgba(4, 7, 15, 0.62);
+      --seg-active-bg: rgba(255, 255, 255, 0.15);
+      --seg-active-shadow: 0 4px 12px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      --opaque-fallback: #101624;
+      --opaque-fallback-2: #182238;
+      --surface: #101624;
+      --surface-3: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #f2f5fb;
+      --bg-canvas: linear-gradient(160deg, #eef2f9 0%, #f2f5fb 50%, #f7f9fd 100%);
+      --orb-1: rgba(56, 189, 248, 0.2);
+      --orb-2: rgba(99, 102, 241, 0.16);
+      --orb-3: rgba(255, 255, 255, 0.9);
+      --orb-4: rgba(0, 122, 255, 0.11);
+
+      --glass-bg: rgba(255, 255, 255, 0.62);
+      --glass-bg-strong: rgba(255, 255, 255, 0.82);
+      --glass-bg-soft: rgba(255, 255, 255, 0.46);
+      --glass-bg-hover: rgba(255, 255, 255, 0.82);
+      --glass-bg-active: rgba(255, 255, 255, 0.94);
+      --glass-input: rgba(255, 255, 255, 0.74);
+
+      --glass-border: rgba(255, 255, 255, 0.86);
+      --glass-border-strong: rgba(15, 23, 42, 0.13);
+      --glass-border-subtle: rgba(15, 23, 42, 0.08);
+
+      --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(15, 23, 42, 0.04);
+      --glass-highlight-soft: inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 0 rgba(15, 23, 42, 0.03);
+      --glass-shadow: 0 16px 40px -16px rgba(15, 23, 42, 0.15), 0 3px 12px rgba(15, 23, 42, 0.04);
+      --glass-shadow-sm: 0 6px 18px -8px rgba(15, 23, 42, 0.1);
+      --shadow-modal: 0 28px 68px -16px rgba(15, 23, 42, 0.22), 0 6px 20px rgba(15, 23, 42, 0.07);
+
+      --blur: blur(26px) saturate(180%);
+      --blur-sm: blur(18px) saturate(175%);
+
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+
+      --accent: #007aff;
+      --accent-2: #5856d6;
+      --accent-hover: #0062cc;
+      --accent-grad: linear-gradient(135deg, #007aff 0%, #5856d6 100%);
+      --accent-grad-hover: linear-gradient(135deg, #1a88ff 0%, #6b69e0 100%);
+      --accent-bar: linear-gradient(90deg, #007aff 0%, #5856d6 100%);
+      --accent-soft: rgba(0, 122, 255, 0.1);
+      --accent-glass: rgba(0, 122, 255, 0.075);
+      --accent-border: rgba(0, 122, 255, 0.28);
+      --accent-card-border: rgba(0, 122, 255, 0.22);
+      --accent-text: #0055cc;
+      --accent-fg: #ffffff;
+      --accent-glow: rgba(0, 122, 255, 0.42);
+
+      --success: #16a34a;
+      --success-soft: rgba(22, 163, 74, 0.11);
+      --success-glass: rgba(22, 163, 74, 0.08);
+      --success-border: rgba(22, 163, 74, 0.3);
+      --success-text: #15803d;
+
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.1);
+      --danger-glass: rgba(220, 38, 38, 0.07);
+      --danger-border: rgba(220, 38, 38, 0.28);
+      --danger-text: #b91c1c;
+
+      --dontknow: #5856d6;
+      --dontknow-soft: rgba(88, 86, 214, 0.11);
+      --dontknow-glass: rgba(88, 86, 214, 0.08);
+      --dontknow-border: rgba(88, 86, 214, 0.3);
+      --dontknow-text: #4338ca;
+
+      --code-bg: rgba(11, 17, 30, 0.9);
+      --code-head: rgba(255, 255, 255, 0.06);
+      --code-border: rgba(255, 255, 255, 0.14);
+      --code-text: #e6edf7;
+      --tok-key: #79c0ff;
+      --tok-str: #a5d6ff;
+      --tok-num: #a5b4fc;
+      --tok-kw: #d2a8ff;
+      --tok-punct: #8b949e;
+
+      --backdrop: rgba(15, 23, 42, 0.34);
+      --seg-active-bg: rgba(255, 255, 255, 0.95);
+      --seg-active-shadow: 0 4px 12px rgba(15, 23, 42, 0.09), inset 0 1px 0 rgba(255, 255, 255, 1);
+      --opaque-fallback: #ffffff;
+      --opaque-fallback-2: #eef2f9;
+      --surface: #ffffff;
+      --surface-3: rgba(15, 23, 42, 0.1);
+      --border: rgba(15, 23, 42, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: var(--bg-canvas);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Seamless fixed atmospheric backdrop (zero bottom seams on scrolled pages) */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background:
+        radial-gradient(680px 520px at 8% 4%, var(--orb-1), transparent 72%),
+        radial-gradient(620px 500px at 92% 10%, var(--orb-2), transparent 70%);
+    }
+
+    body::after {
+      background:
+        radial-gradient(600px 480px at 14% 92%, var(--orb-3), transparent 72%),
+        radial-gradient(580px 460px at 88% 90%, var(--orb-4), transparent 72%);
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    summary:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1152px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    .ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .ico-sm { width: 13px; height: 13px; }
+    .ico-lg { width: 18px; height: 18px; }
+
+    /* Floating Liquid Glass Top Bar */
+    .app-header {
+      position: sticky;
+      top: 12px;
+      margin-top: 12px;
+      z-index: 40;
+      padding: 0 16px;
+      background: transparent;
+      border: 0;
+      pointer-events: none;
+    }
+
+    .header-inner {
+      pointer-events: auto;
+      max-width: 1112px;
+      margin: 0 auto;
+      padding: 8px 10px 8px 12px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: var(--blur);
+      backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      background: transparent;
+      padding: 4px 6px 4px 4px;
+      border-radius: 999px;
+      text-align: left;
+      min-width: 0;
+      transition: transform var(--transition);
+    }
+    .brand:active { transform: scale(0.985); }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      color: var(--accent-text);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .brand-tag {
+      font-size: 0.68rem;
+      font-weight: 650;
+      color: var(--text-muted);
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border-subtle);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.02em;
+    }
+
+    /* Authentic iOS Segmented Glass Control */
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+      padding: 4px;
+      border-radius: 999px;
+    }
+
+    .nav-tab {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: background var(--transition), color var(--transition), box-shadow var(--transition), transform var(--transition);
+    }
+    .nav-tab:hover { color: var(--text); }
+    .nav-tab:active { transform: scale(0.97); }
+    .nav-tab.active {
+      background: var(--seg-active-bg);
+      color: var(--text);
+      box-shadow: var(--seg-active-shadow);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight-soft);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 650;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .streak-pill.active {
+      background: var(--accent-glass);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+    .streak-pill.active .ico { color: var(--accent-hover); }
+
+    /* Glossy Pill Buttons & Tactile Press */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 17px;
+      border-radius: var(--radius-btn);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-soft);
+      box-shadow: var(--glass-highlight-soft);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.25;
+      white-space: nowrap;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-sm { padding: 7px 13px; font-size: 0.8rem; gap: 6px; }
+    .btn-xs { padding: 4px 10px; font-size: 0.74rem; gap: 5px; }
+
+    .btn-icon {
+      padding: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight-soft);
+      color: var(--text-secondary);
+    }
+    .btn-icon:hover:not(:disabled) {
+      background: var(--glass-bg-hover);
+      color: var(--text);
+      border-color: var(--glass-border-strong);
+    }
+
+    .btn-accent {
+      background: var(--accent-grad);
+      border-color: rgba(255, 255, 255, 0.28);
+      color: var(--accent-fg);
+      font-weight: 650;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 8px 22px -8px var(--accent-glow);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--accent-grad-hover);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: var(--accent-fg);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.44), 0 10px 26px -6px var(--accent-glow);
+    }
+
+    .btn-outline {
+      background: var(--glass-bg-soft);
+      border-color: var(--glass-border);
+      color: var(--text-secondary);
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: var(--glass-bg-hover);
+      color: var(--text);
+      border-color: var(--glass-border-strong);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      color: var(--text-muted);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--glass-bg-soft);
+      color: var(--text);
+      border-color: var(--glass-border-subtle);
+      box-shadow: var(--glass-highlight-soft);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #ff5e54 0%, #dc2626 100%);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      font-weight: 650;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 20px -8px rgba(220, 38, 38, 0.48);
+    }
+    .btn-danger:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-danger-ghost {
+      background: transparent;
+      border-color: transparent;
+      box-shadow: none;
+      color: var(--text-muted);
+    }
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    /* Frosted Capsule Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-badge);
+      font-size: 0.72rem;
+      font-weight: 650;
+      line-height: 1.35;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-soft);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .badge-accent { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
+    .badge-success { background: var(--success-soft); border-color: var(--success-border); color: var(--success-text); }
+    .badge-danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger-text); }
+    .badge-dontknow { background: var(--dontknow-soft); border-color: var(--dontknow-border); color: var(--dontknow-text); }
+    .badge-neutral { background: transparent; border-color: var(--glass-border-subtle); color: var(--text-muted); box-shadow: none; }
+
+    .service-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border-subtle);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    /* True Liquid Glass Surface Primitive */
+    .surface {
+      position: relative;
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: var(--blur);
+      backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+    }
+
+    main.container {
+      position: relative;
+      z-index: 1;
+      padding: 28px 20px 76px;
+    }
+
+    .section { margin-top: 32px; }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      letter-spacing: -0.022em;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .section-sub {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin: 3px 0 0;
+    }
+
+    /* Resume bar */
+    .resume-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 15px 20px;
+      margin-bottom: 22px;
+      background: linear-gradient(120deg, var(--accent-glass), var(--glass-bg));
+      border-color: var(--accent-card-border);
+      flex-wrap: wrap;
+    }
+    .resume-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .resume-info-title { font-size: 0.9rem; font-weight: 700; color: var(--text); }
+    .resume-info-sub { font-size: 0.81rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .resume-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Page header */
+    .page-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 1.75rem;
+      font-weight: 750;
+      letter-spacing: -0.032em;
+      line-height: 1.15;
+    }
+
+    .page-desc {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 600px;
+    }
+
+    .mastery-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px 10px 12px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: var(--blur);
+      backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+    }
+
+    .mini-ring {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .mini-ring > svg { transform: rotate(-90deg); width: 44px; height: 44px; display: block; }
+    .mini-ring .mini-ring-val {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      color: var(--text);
+      font-size: 0.69rem;
+      font-weight: 750;
+      font-variant-numeric: tabular-nums;
+      pointer-events: none;
+      text-align: center;
+    }
+    .mastery-inline > div > strong {
+      display: block;
+      font-size: 0.87rem;
+      font-weight: 700;
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+    .mastery-inline > div > span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Unified 4-cell Liquid Glass KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .kpi-cell {
+      padding: 18px 22px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .kpi-cell + .kpi-cell { border-left: 1px solid var(--glass-border-subtle); }
+    .kpi-label { font-size: 0.73rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.015em; }
+    .kpi-value { font-size: 1.68rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--text); }
+    .kpi-value.val-success { color: var(--success-text); }
+    .kpi-value.val-danger { color: var(--danger-text); }
+    .kpi-value.val-dontknow { color: var(--dontknow-text); }
+    .kpi-value.val-accent { color: var(--accent-text); }
+    .kpi-meta { font-size: 0.75rem; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+
+    /* Mentor + Chart row */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .mentor-callout {
+      padding: 24px 26px;
+      background: linear-gradient(140deg, var(--accent-glass) 0%, var(--glass-bg) 58%);
+      border-color: var(--accent-card-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-width: 0;
+    }
+    .mentor-eyebrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .mentor-eyebrow-label {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.75rem; font-weight: 700; color: var(--accent-text);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .mentor-title { margin: 0 0 7px; font-size: 1.12rem; font-weight: 720; letter-spacing: -0.02em; line-height: 1.28; }
+    .mentor-body { margin: 0; font-size: 0.89rem; color: var(--text-secondary); line-height: 1.56; }
+    .mentor-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+
+    .chart-panel { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .chart-head h3 { margin: 0; font-size: 0.92rem; font-weight: 700; letter-spacing: -0.015em; }
+    .chart-wrap { width: 100%; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 140px; }
+    .chart-empty {
+      width: 100%; padding: 26px 16px; text-align: center;
+      border-radius: var(--radius-inner);
+      background: var(--glass-bg-soft);
+      border: 1px dashed var(--glass-border-strong);
+      color: var(--text-muted); font-size: 0.83rem; line-height: 1.5;
+    }
+
+    /* Domains Grid */
+    .domains-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .domain-card {
+      padding: 18px 20px;
+      text-align: left;
+      width: 100%;
+      background: var(--glass-bg);
+      -webkit-backdrop-filter: var(--blur);
+      backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-card);
+      box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .domain-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      box-shadow: var(--glass-highlight), var(--glass-shadow);
+    }
+    .domain-card:active:not(:disabled) { transform: scale(0.985); }
+    .domain-card.is-weakest {
+      background: linear-gradient(155deg, var(--accent-glass), var(--glass-bg));
+      border-color: var(--accent-card-border);
+    }
+    .domain-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .domain-code { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--text); }
+    .domain-weight { font-size: 0.73rem; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+    .domain-name { font-size: 0.89rem; font-weight: 650; color: var(--text); line-height: 1.3; letter-spacing: -0.01em; }
+
+    .bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border-subtle);
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill { height: 100%; transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .bar-fill.accent { background: var(--accent-bar); }
+    .bar-fill.correct { background: var(--success); }
+    .bar-fill.wrong { background: var(--danger); }
+    .bar-fill.dontknow { background: var(--dontknow); }
+
+    .domain-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      font-size: 0.76rem; color: var(--text-muted); font-variant-numeric: tabular-nums; margin-top: auto;
+    }
+
+    /* Banks Grid */
+    .banks-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .bank-card {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+    .bank-card:hover { transform: translateY(-2px); border-color: var(--glass-border-strong); }
+    .bank-card.combined {
+      background: linear-gradient(160deg, var(--accent-glass) 0%, var(--glass-bg) 52%);
+      border-color: var(--accent-card-border);
+    }
+    .bank-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .bank-title { margin: 0; font-size: 1.02rem; font-weight: 700; line-height: 1.28; letter-spacing: -0.015em; }
+    .bank-desc { margin: 4px 0 0; font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
+
+    .bank-progress-meta { display: flex; justify-content: space-between; font-size: 0.77rem; color: var(--text-muted); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .bank-legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-size: 0.74rem; color: var(--text-subtle); font-variant-numeric: tabular-nums; }
+    .dot { display: inline-flex; align-items: center; gap: 5px; }
+    .dot::before { content: ""; width: 7px; height: 7px; border-radius: 999px; display: inline-block; }
+    .dot.correct::before { background: var(--success); }
+    .dot.wrong::before { background: var(--danger); }
+    .dot.dontknow::before { background: var(--dontknow); }
+
+    .bank-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 11px 0;
+      border-radius: var(--radius-inner);
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow: var(--glass-highlight-soft);
+    }
+    .bank-stat { text-align: center; }
+    .bank-stat + .bank-stat { border-left: 1px solid var(--glass-border-subtle); }
+    .bank-stat > strong { display: block; font-size: 0.96rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .bank-stat > span { display: block; font-size: 0.71rem; color: var(--text-subtle); }
+    .bank-actions { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
+
+    /* Toolbar & Data Table */
+    .toolbar { display: flex; gap: 7px; flex-wrap: wrap; }
+    .table-wrap { overflow-x: auto; max-width: 100%; }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 760px;
+      font-variant-numeric: tabular-nums;
+    }
+    .data-table th {
+      text-align: left;
+      font-size: 0.71rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--text-subtle);
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--glass-border-subtle);
+      background: var(--glass-bg-soft);
+    }
+    .data-table th.center, .data-table td.center { text-align: center; }
+    .data-table th.right, .data-table td.right { text-align: right; }
+    .data-table td { padding: 13px 16px; border-bottom: 1px solid var(--glass-border-subtle); vertical-align: middle; }
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table tbody tr:hover { background: var(--glass-bg-soft); }
+    .row-actions { display: inline-flex; gap: 5px; align-items: center; }
+
+    .empty-state { padding: 44px 24px; text-align: center; color: var(--text-muted); }
+    .empty-state > strong { color: var(--text); font-weight: 650; display: block; font-size: 0.94rem; }
+    .empty-state > p { margin: 6px 0 0; font-size: 0.84rem; }
+
+    /* Explorer */
+    .explorer-filters {
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .search-wrap { position: relative; flex: 1; min-width: 220px; }
+    .search-wrap .ico { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-subtle); pointer-events: none; }
+    .search-input {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px 0 38px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-input);
+      box-shadow: var(--glass-highlight-soft);
+      color: var(--text);
+      font-size: 0.86rem;
+    }
+    .select-input {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-input);
+      box-shadow: var(--glass-highlight-soft);
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+    .explorer-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 14px; flex-wrap: wrap;
+      font-size: 0.84rem; color: var(--text-muted); font-variant-numeric: tabular-nums;
+    }
+    .explorer-list { display: flex; flex-direction: column; gap: 12px; }
+    .exp-card { padding: 18px 22px; min-width: 0; transition: border-color var(--transition), transform var(--transition); }
+    .exp-card:hover { border-color: var(--glass-border-strong); transform: translateY(-1px); }
+    .exp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .exp-preview { font-size: 0.91rem; color: var(--text-secondary); line-height: 1.52; margin-bottom: 11px; }
+    .exp-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .exp-body { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--glass-border-subtle); }
+    .services-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    /* Quiz Focus View */
+    .quiz-subbar { overflow: hidden; margin-bottom: 18px; }
+    .quiz-subbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 18px; flex-wrap: wrap;
+    }
+    .quiz-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .quiz-bank-name { font-weight: 700; font-size: 0.9rem; letter-spacing: -0.01em; }
+    .quiz-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .timer-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      height: 32px; padding: 0 4px 0 11px;
+      border-radius: 999px;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight-soft);
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 650;
+      font-variant-numeric: tabular-nums; color: var(--text);
+    }
+    .timer-pill.paused { background: var(--accent-glass); border-color: var(--accent-border); color: var(--accent-text); }
+    .timer-pill.urgent { background: var(--danger-glass); border-color: var(--danger-border); color: var(--danger-text); }
+
+    .slim-progress { height: 4px; background: var(--glass-bg-soft); width: 100%; }
+    .slim-progress-fill { height: 100%; background: var(--accent-bar); transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 18px; align-items: start; }
+    .question-card { padding: 28px 30px; min-width: 0; }
+    .q-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .badges-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .q-tools { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .q-title { font-size: 0.83rem; font-weight: 650; color: var(--text-muted); margin: 0 0 8px; }
+
+    .select-hint {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px;
+      background: var(--accent-glass); border: 1px solid var(--accent-border);
+      color: var(--accent-text); font-size: 0.78rem; font-weight: 650;
+      margin-bottom: 14px; font-variant-numeric: tabular-nums;
+    }
+
+    .q-prompt { font-size: 1.02rem; line-height: 1.65; color: var(--text); margin-bottom: 14px; }
+    .q-prompt > p { margin: 0 0 12px; }
+    .q-prompt > p:last-child { margin-bottom: 0; }
+    .q-prompt-after { font-size: 1.02rem; font-weight: 650; line-height: 1.56; color: var(--text); margin: 4px 0 18px; }
+
+    /* Dark Frosted Terminal for JSON codeBlock */
+    .code-wrap {
+      margin: 14px 0 18px;
+      border-radius: 18px;
+      background: var(--code-bg);
+      -webkit-backdrop-filter: var(--blur-sm);
+      backdrop-filter: var(--blur-sm);
+      border: 1px solid var(--code-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .code-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px;
+      background: var(--code-head);
+      border-bottom: 1px solid var(--code-border);
+      font-size: 0.72rem; font-family: var(--font-mono); color: var(--tok-punct); letter-spacing: 0.04em;
+    }
+    .code-copy-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--code-text);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.71rem; font-family: var(--font-sans); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 4px;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .code-copy-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .code-copy-btn:active { transform: scale(0.96); }
+
+    pre.code-block {
+      margin: 0; padding: 16px 18px; overflow-x: auto;
+      font-family: var(--font-mono); font-size: 0.83rem; line-height: 1.6;
+      color: var(--code-text); tab-size: 2;
+    }
+    .tok-key { color: var(--tok-key); }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-kw { color: var(--tok-kw); font-weight: 650; }
+    .tok-punct { color: var(--tok-punct); }
+
+    /* Convergent Tinted Liquid Glass Callouts */
+    .callout {
+      margin: 14px 0 16px;
+      padding: 15px 18px;
+      border-radius: var(--radius-inner);
+      background: var(--accent-glass);
+      -webkit-backdrop-filter: var(--blur-sm);
+      backdrop-filter: var(--blur-sm);
+      border: 1px solid var(--accent-card-border);
+      box-shadow: var(--glass-highlight-soft);
+      font-size: 0.89rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .callout.outcome-correct {
+      background: var(--success-glass);
+      border-color: var(--success-border);
+    }
+    .callout.outcome-wrong {
+      background: var(--danger-glass);
+      border-color: var(--danger-border);
+    }
+    .callout.outcome-dontknow {
+      background: var(--dontknow-glass);
+      border-color: var(--dontknow-border);
+    }
+    .callout-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .callout-title { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: var(--text); }
+    .callout > p { margin: 6px 0 0; }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.84em;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border-strong);
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+
+    /* Frosted Glass Options */
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-row { display: flex; align-items: stretch; gap: 7px; min-width: 0; }
+
+    .option-btn {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+      padding: 14px 16px;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-soft);
+      box-shadow: var(--glass-highlight-soft);
+      color: var(--text);
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), opacity var(--transition), box-shadow var(--transition);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--glass-bg-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
+    }
+    .option-btn:active:not(:disabled) { transform: scale(0.992); }
+    .option-btn:disabled { cursor: default; }
+
+    .option-btn.selected {
+      background: var(--accent-glass);
+      border-color: var(--accent-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 0 0 1px var(--accent-border);
+    }
+
+    .option-row.struck .option-btn { opacity: 0.4; background: transparent; border-style: dashed; box-shadow: none; }
+    .option-row.struck .option-text { text-decoration: line-through; }
+
+    .strike-btn {
+      width: 34px;
+      flex-shrink: 0;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-bg-soft);
+      color: var(--text-subtle);
+      display: grid;
+      place-items: center;
+      opacity: 0.55;
+      transition: opacity var(--transition), background var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .option-row:hover .strike-btn,
+    .strike-btn:focus-visible,
+    .strike-btn.active { opacity: 1; }
+    .strike-btn:hover:not(:disabled),
+    .strike-btn.active {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+    .strike-btn:active:not(:disabled) { transform: scale(0.94); }
+    .strike-btn:disabled { opacity: 0.22; cursor: default; }
+    @media (hover: none) { .strike-btn { opacity: 0.85; } }
+
+    /* Frosted Indigo-Glass "No lo sé" Pill Card */
+    .option-btn.dontknow-opt {
+      margin-top: 8px;
+      background: var(--dontknow-glass);
+      border: 1px dashed var(--dontknow-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+    .option-btn.dontknow-opt:hover:not(:disabled) {
+      background: var(--dontknow-soft);
+      border-style: solid;
+      border-color: var(--dontknow);
+    }
+    .option-btn.dontknow-opt.selected,
+    .option-btn.reveal-dontknow {
+      background: var(--dontknow-soft);
+      border-style: solid;
+      border-color: var(--dontknow);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 1px var(--dontknow-border);
+    }
+
+    .option-btn.reveal-correct {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 0 1px var(--success-border);
+      opacity: 1 !important;
+    }
+    .option-btn.reveal-wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 0 1px var(--danger-border);
+      opacity: 1 !important;
+    }
+
+    .keycap {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-key);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-btn.selected .keycap { background: var(--accent-grad); border-color: rgba(255,255,255,0.34); color: var(--accent-fg); }
+    .option-btn.dontknow-opt .keycap { color: var(--dontknow-text); border-color: var(--dontknow-border); }
+    .option-btn.dontknow-opt.selected .keycap,
+    .option-btn.reveal-dontknow .keycap { background: var(--dontknow); border-color: var(--dontknow); color: #ffffff; }
+    .option-btn.reveal-correct .keycap { background: var(--success); border-color: var(--success); color: #052e1e; }
+    .option-btn.reveal-wrong .keycap { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+
+    .option-text { flex: 1; min-width: 0; font-size: 0.94rem; line-height: 1.5; padding-top: 2px; white-space: pre-wrap; overflow-wrap: break-word; }
+    .option-tag { margin-left: auto; flex-shrink: 0; align-self: center; }
+
+    .inline-hint { margin-top: 9px; font-size: 0.81rem; color: var(--accent-text); min-height: 18px; }
+
+    .feedback-bar {
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-inner);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight-soft);
+      display: flex; align-items: center; gap: 10px; font-size: 0.88rem;
+    }
+    .feedback-bar.correct { background: var(--success-glass); border-color: var(--success-border); color: var(--success-text); }
+    .feedback-bar.wrong { background: var(--danger-glass); border-color: var(--danger-border); color: var(--danger-text); }
+    .feedback-bar.dontknow { background: var(--dontknow-glass); border-color: var(--dontknow-border); color: var(--dontknow-text); }
+    .feedback-bar > div > strong { font-weight: 700; }
+    .feedback-bar > div > span { color: var(--text-secondary); }
+
+    /* Notes collapsible */
+    .notes-box {
+      margin-top: 12px;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-inner);
+      background: var(--glass-bg-soft);
+      box-shadow: var(--glass-highlight-soft);
+      overflow: hidden;
+    }
+    .notes-box summary {
+      list-style: none; padding: 10px 15px; font-size: 0.82rem; font-weight: 650;
+      color: var(--text-secondary); cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; user-select: none;
+    }
+    .notes-box summary::-webkit-details-marker { display: none; }
+    .notes-box summary:hover { background: var(--glass-bg-hover); }
+    .notes-summary-left { display: inline-flex; align-items: center; gap: 6px; }
+    .notes-saved { font-size: 0.72rem; font-weight: 650; color: var(--success-text); display: inline-flex; align-items: center; gap: 4px; }
+    .notes-inner { padding: 0 12px 12px; }
+    .notes-textarea {
+      width: 100%; min-height: 76px; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--glass-border);
+      background: var(--glass-input); color: var(--text);
+      font-size: 0.85rem; line-height: 1.5; resize: vertical;
+    }
+
+    .q-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-top: 22px; padding-top: 18px;
+      border-top: 1px solid var(--glass-border-subtle); flex-wrap: wrap;
+    }
+    .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .shortcuts-bar {
+      margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px 12px;
+      font-size: 0.74rem; color: var(--text-subtle); align-items: center;
+    }
+    kbd {
+      display: inline-block; padding: 2px 6px; border-radius: 6px;
+      border: 1px solid var(--glass-border); background: var(--glass-bg-soft);
+      font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-secondary);
+    }
+
+    .paused-box { padding: 56px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+    /* Navigator sidebar */
+    .nav-panel { padding: 18px; position: sticky; top: 84px; min-width: 0; }
+    .nav-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-size: 0.82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .q-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-height: 360px; overflow-y: auto; padding: 2px; }
+    .q-pill {
+      position: relative; height: 34px; border-radius: 10px;
+      border: 1px solid var(--glass-border-subtle);
+      background: var(--glass-bg-soft); color: var(--text-muted);
+      font-size: 0.77rem; font-weight: 650; font-variant-numeric: tabular-nums;
+      display: grid; place-items: center;
+      transition: transform var(--transition), border-color var(--transition), background var(--transition), color var(--transition);
+    }
+    .q-pill:hover { border-color: var(--glass-border-strong); color: var(--text); transform: translateY(-1px); }
+    .q-pill.answered { background: var(--glass-bg-active); border-color: var(--glass-border-strong); color: var(--text); }
+    .q-pill.dontknow { background: var(--dontknow-soft); border-color: var(--dontknow-border); color: var(--dontknow-text); }
+    .q-pill.correct { background: var(--success-soft); border-color: var(--success-border); color: var(--success-text); }
+    .q-pill.wrong { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger-text); }
+    .q-pill.current { outline: 2px solid var(--accent); outline-offset: 1px; color: var(--text); }
+    .q-pill.flagged::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 999px; background: var(--accent); }
+
+    .nav-legend {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px;
+      margin-top: 13px; padding-top: 12px;
+      border-top: 1px solid var(--glass-border-subtle);
+      font-size: 0.72rem; color: var(--text-subtle);
+    }
+    .nav-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+    .swatch { width: 9px; height: 9px; border-radius: 3px; border: 1px solid var(--glass-border-strong); background: var(--glass-bg-soft); display: inline-block; }
+    .swatch.answered { background: var(--glass-bg-active); }
+    .swatch.correct { background: var(--success); border-color: var(--success); }
+    .swatch.wrong { background: var(--danger); border-color: var(--danger); }
+    .swatch.dontknow { background: var(--dontknow); border-color: var(--dontknow); }
+    .swatch.flagged { border-radius: 999px; background: var(--accent); border-color: var(--accent); }
+
+    /* Results */
+    .results-hero {
+      padding: 28px 30px; margin-bottom: 24px;
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      gap: 28px; align-items: center;
+    }
+    .donut-wrap {
+      position: relative;
+      width: 144px;
+      height: 144px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .donut-wrap > svg { transform: rotate(-90deg); width: 144px; height: 144px; display: block; }
+    .donut-wrap .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      text-align: center;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .donut-center .donut-pct { font-size: 1.9rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1; }
+    .donut-center .donut-sub { font-size: 0.73rem; color: var(--text-muted); margin-top: 5px; line-height: 1; }
+    .results-body { min-width: 0; }
+    .results-body > h2 { margin: 8px 0 3px; font-size: 1.38rem; font-weight: 750; letter-spacing: -0.024em; }
+    .results-meta { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; font-variant-numeric: tabular-nums; }
+    .threshold-wrap { margin-bottom: 16px; max-width: 460px; }
+    .threshold-track { position: relative; height: 7px; border-radius: 999px; background: var(--glass-bg-soft); border: 1px solid var(--glass-border-subtle); }
+    .threshold-fill { height: 100%; border-radius: 999px; transition: width 360ms ease; }
+    .threshold-mark { position: absolute; left: 72%; top: -4px; bottom: -4px; width: 2px; border-radius: 2px; background: var(--text); }
+    .threshold-caption { display: flex; justify-content: space-between; font-size: 0.72rem; color: var(--text-subtle); margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .results-metrics {
+      display: flex; flex-wrap: wrap; gap: 20px; padding: 13px 0;
+      border-top: 1px solid var(--glass-border-subtle);
+      border-bottom: 1px solid var(--glass-border-subtle);
+      margin-bottom: 16px; font-variant-numeric: tabular-nums;
+    }
+    .res-metric > strong { display: block; font-size: 1.2rem; font-weight: 700; line-height: 1.2; }
+    .res-metric > span { font-size: 0.73rem; color: var(--text-muted); }
+    .res-metric.correct > strong { color: var(--success-text); }
+    .res-metric.wrong > strong { color: var(--danger-text); }
+    .res-metric.dontknow > strong { color: var(--dontknow-text); }
+    .results-actions { display: flex; flex-wrap: wrap; gap: 9px; }
+
+    .filter-tabs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 14px; }
+    .filter-tab {
+      padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg-soft);
+      color: var(--text-muted); font-size: 0.8rem; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums;
+      transition: background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .filter-tab:hover { color: var(--text); background: var(--glass-bg-hover); }
+    .filter-tab.active { background: var(--seg-active-bg); border-color: var(--glass-border-strong); color: var(--text); box-shadow: var(--seg-active-shadow); }
+
+    .review-list { display: flex; flex-direction: column; gap: 14px; }
+    .review-card { padding: 22px 24px; min-width: 0; }
+    .review-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .review-options { display: flex; flex-direction: column; gap: 7px; margin-top: 12px; }
+    .review-opt {
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 10px 13px; border-radius: 14px;
+      border: 1px solid var(--glass-border-subtle); background: var(--glass-bg-soft);
+      font-size: 0.88rem; min-width: 0;
+    }
+    .review-opt.is-correct { border-color: var(--success-border); background: var(--success-glass); }
+    .review-opt.is-wrong-pick { border-color: var(--danger-border); background: var(--danger-glass); }
+    .review-opt.is-dontknow-pick { border-color: var(--dontknow-border); background: var(--dontknow-glass); }
+    .review-opt-key {
+      width: 24px; height: 24px; border-radius: 8px;
+      display: grid; place-items: center;
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
+      background: var(--glass-bg); border: 1px solid var(--glass-border); flex-shrink: 0;
+    }
+    .review-opt.is-correct .review-opt-key { background: var(--success); border-color: var(--success); color: #052e1e; }
+    .review-opt.is-wrong-pick .review-opt-key { background: var(--danger); border-color: var(--danger); color: #ffffff; }
+    .review-opt.is-dontknow-pick .review-opt-key { background: var(--dontknow); border-color: var(--dontknow); color: #ffffff; }
+    .review-opt-text { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: break-word; }
+    .review-opt-tags { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; margin-left: auto; }
+
+    /* Frosted Glass Modals */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100;
+      background: var(--backdrop);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal {
+      width: 100%; max-width: 590px; max-height: 92vh; overflow-y: auto;
+      background: var(--glass-bg-strong);
+      -webkit-backdrop-filter: var(--blur);
+      backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-modal);
+      box-shadow: var(--glass-highlight), var(--shadow-modal);
+      padding: 26px 28px;
+    }
+    .modal-sm { max-width: 440px; }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .modal-title { margin: 0; font-size: 1.16rem; font-weight: 720; letter-spacing: -0.022em; }
+    .modal-sub { margin: 3px 0 0; font-size: 0.82rem; color: var(--text-muted); }
+
+    .field { margin-bottom: 16px; }
+    .field-label { display: block; font-size: 0.8rem; font-weight: 650; margin-bottom: 8px; color: var(--text-secondary); }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mode-card {
+      text-align: left; padding: 13px 15px; border-radius: var(--radius-inner);
+      border: 1px solid var(--glass-border); background: var(--glass-bg-soft);
+      box-shadow: var(--glass-highlight-soft);
+      transition: transform var(--transition), border-color var(--transition), background var(--transition);
+    }
+    .mode-card:hover { background: var(--glass-bg-hover); }
+    .mode-card:active { transform: scale(0.985); }
+    .mode-card.active { border-color: var(--accent-border); background: var(--accent-glass); box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 0 0 1px var(--accent-border); }
+    .mode-card > strong { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 3px; }
+    .mode-card > span { display: block; font-size: 0.76rem; color: var(--text-muted); line-height: 1.38; }
+
+    .pills-row { display: flex; flex-wrap: wrap; gap: 7px; }
+    .choice-pill {
+      padding: 6px 13px; border-radius: 999px;
+      border: 1px solid var(--glass-border); background: var(--glass-bg-soft);
+      font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), color var(--transition);
+    }
+    .choice-pill:hover:not(:disabled) { background: var(--glass-bg-hover); color: var(--text); }
+    .choice-pill:active:not(:disabled) { transform: scale(0.96); }
+    .choice-pill.active { background: var(--accent-grad); border-color: rgba(255,255,255,0.3); color: var(--accent-fg); font-weight: 650; box-shadow: inset 0 1px 0 rgba(255,255,255,0.36); }
+    .choice-pill:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .match-indicator { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 0.77rem; font-weight: 650; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .match-indicator.zero { color: var(--danger-text); }
+
+    .range-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .input-num {
+      width: 86px; height: 36px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid var(--glass-border); background: var(--glass-input);
+      color: var(--text); font-size: 0.84rem; font-variant-numeric: tabular-nums;
+    }
+
+    .toggles-list {
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-inner);
+      background: var(--glass-bg-soft);
+      overflow: hidden;
+    }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; cursor: pointer; }
+    .toggle-row + .toggle-row { border-top: 1px solid var(--glass-border-subtle); }
+    .toggle-row > div > strong { display: block; font-size: 0.85rem; font-weight: 650; }
+    .toggle-row > div > span { display: block; font-size: 0.75rem; color: var(--text-muted); }
+
+    .switch {
+      appearance: none; -webkit-appearance: none;
+      width: 44px; height: 26px; border-radius: 999px;
+      background: var(--glass-bg-active); border: 1px solid var(--glass-border);
+      position: relative; cursor: pointer; flex-shrink: 0;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .switch::after {
+      content: ""; position: absolute; width: 20px; height: 20px;
+      border-radius: 999px; background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.26);
+      top: 2px; left: 2px; transition: transform var(--transition);
+    }
+    .switch:checked { background: var(--accent); border-color: var(--accent-hover); }
+    .switch:checked::after { transform: translateX(18px); }
+
+    .modal-error { color: var(--danger-text); font-size: 0.8rem; margin-top: 6px; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 9px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--glass-border-subtle); flex-wrap: wrap; }
+
+    /* Frosted Glass Toasts */
+    .toast-container {
+      position: fixed; bottom: 20px; right: 20px; z-index: 200;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+      max-width: min(360px, calc(100vw - 32px));
+    }
+    .toast {
+      padding: 11px 18px; border-radius: 999px;
+      background: var(--glass-bg-strong);
+      -webkit-backdrop-filter: var(--blur);
+      backdrop-filter: var(--blur);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-highlight), var(--shadow-modal);
+      font-size: 0.83rem; font-weight: 600; color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+      animation: toast-in 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .toast.success { border-color: var(--success-border); color: var(--success-text); }
+    .toast.error { border-color: var(--danger-border); color: var(--danger-text); }
+    .toast.info { border-color: var(--accent-border); color: var(--accent-text); }
+
+    @keyframes toast-in {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .error-screen { max-width: 580px; margin: 60px auto; padding: 34px; text-align: center; }
+    .error-screen > h2 { margin: 12px 0 6px; font-size: 1.18rem; }
+    .error-screen > p { color: var(--text-muted); font-size: 0.89rem; line-height: 1.6; }
+
+    /* Fallbacks for reduced transparency / browsers without backdrop-filter */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .surface, .header-inner, .mastery-inline, .domain-card, .modal, .toast {
+        background: var(--opaque-fallback);
+      }
+      .code-wrap { background: #0d1117; }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .surface, .header-inner, .mastery-inline, .domain-card, .modal, .toast, .callout, .code-wrap {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--opaque-fallback);
+      }
+      .header-nav, .option-btn, .bank-stats-row, .notes-box { background: var(--opaque-fallback-2); }
+      body::before, body::after { opacity: 0.35; }
+    }
+
+    /* Responsive (zero horizontal overflow at 390x844 and 1440x900) */
+    @media (max-width: 1024px) {
+      .domains-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 960px) {
+      .banks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .quiz-layout { grid-template-columns: minmax(0, 1fr); }
+      .nav-panel { position: static; }
+      .q-grid { grid-template-columns: repeat(8, 1fr); max-height: 180px; }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-cell:nth-child(3) { border-left: 0; }
+      .kpi-cell:nth-child(3),
+      .kpi-cell:nth-child(4) { border-top: 1px solid var(--glass-border-subtle); }
+    }
+
+    @media (max-width: 680px) {
+      .app-header { top: 8px; margin-top: 8px; padding: 0 12px; }
+      .header-inner { border-radius: 22px; flex-wrap: wrap; padding: 10px 12px; gap: 10px; }
+      .header-nav { order: 3; width: 100%; justify-content: center; }
+      .header-nav .nav-tab { flex: 1; justify-content: center; }
+      .brand-tag { display: none; }
+
+      .banks-grid { grid-template-columns: minmax(0, 1fr); }
+      .domains-grid { grid-template-columns: minmax(0, 1fr); }
+      .results-hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 22px 18px; }
+      .results-body { width: 100%; }
+      .results-metrics, .results-actions { justify-content: center; }
+      .threshold-wrap { margin-left: auto; margin-right: auto; width: 100%; }
+      .results-actions .btn,
+      .bank-actions .btn,
+      .mentor-actions .btn,
+      .explorer-meta .btn {
+        white-space: normal;
+        max-width: 100%;
+        text-align: center;
+      }
+      .mode-grid { grid-template-columns: minmax(0, 1fr); }
+      .question-card { padding: 20px 16px; }
+      .review-card { padding: 18px 16px; }
+      .mentor-callout { padding: 20px 18px; }
+      .chart-panel { padding: 18px 16px; }
+      .bank-card { padding: 18px 18px; }
+      .q-grid { grid-template-columns: repeat(5, 1fr); }
+      .option-btn { padding: 12px 12px; gap: 10px; }
+      .strike-btn { width: 30px; }
+      .modal { padding: 20px 18px; border-radius: 22px; }
+    }
+
+    @media (max-width: 440px) {
+      .container { padding: 0 12px; }
+      main.container { padding: 20px 12px 64px; }
+      .kpi-cell { padding: 14px 14px; }
+      .kpi-value { font-size: 1.42rem; }
+      .streak-pill { padding: 0 9px; font-size: 0.75rem; }
+      .mastery-inline { width: 100%; }
+      .page-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="btnHomeLogo" title="Ir al inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"></path>
+            <path d="M3 12l9 4.5 9-4.5"></path>
+            <path d="M3 16.5l9 4.5 9-4.5"></path>
+          </svg>
+        </span>
+        <span class="brand-title">Centro de Tests</span>
+        <span class="brand-tag">SAA-C03</span>
+      </button>
+
+      <nav class="header-nav" aria-label="Navegación principal">
+        <button type="button" class="nav-tab active" id="navTabHome">Inicio</button>
+        <button type="button" class="nav-tab" id="navTabExplorer">Explorar banco</button>
+      </nav>
+
+      <div class="header-right">
+        <span class="streak-pill" id="headerStreakPill" title="Días consecutivos completando al menos una tanda"></span>
+        <button type="button" class="btn btn-icon" id="btnThemeToggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+          <span id="themeIcon" style="display:grid;place-items:center;"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="appMain"></main>
+
+  <div id="modalRoot"></div>
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+  <input type="file" id="importFileInput" accept=".json,application/json" class="hidden">
+
+  <script src="./tests-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "aws_saa_tests_state_v1";
+      const PASS_THRESHOLD = 72;
+
+      const DOMAINS = {
+        D1: { code: "D1", name: "Design Secure Architectures", esName: "Arquitecturas Seguras", weight: 30 },
+        D2: { code: "D2", name: "Design Resilient Architectures", esName: "Arquitecturas Resilientes", weight: 26 },
+        D3: { code: "D3", name: "Design High-Performing Architectures", esName: "Alto Rendimiento", weight: 24 },
+        D4: { code: "D4", name: "Design Cost-Optimized Architectures", esName: "Optimización de Costes", weight: 20 }
+      };
+      const DOMAIN_KEYS = ["D1", "D2", "D3", "D4"];
+
+      function svgIcon(paths, cls) {
+        return '<svg class="' + (cls || "ico") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+      }
+
+      const ICONS = {
+        sun: svgIcon('<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>'),
+        moon: svgIcon('<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>'),
+        flame: svgIcon('<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>', 'ico ico-sm'),
+        grad: svgIcon('<path d="M22 10L12 5 2 10l10 5 10-5z"></path><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"></path>', 'ico ico-sm'),
+        bulb: svgIcon('<path d="M9 18h6"></path><path d="M10 22h4"></path><path d="M12 2a7 7 0 0 0-4 12.74V17h8v-2.26A7 7 0 0 0 12 2z"></path>', 'ico ico-sm'),
+        helpCircle: svgIcon('<circle cx="12" cy="12" r="9"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line>'),
+        note: svgIcon('<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="8" y1="13" x2="16" y2="13"></line><line x1="8" y1="17" x2="13" y2="17"></line>', 'ico ico-sm'),
+        play: svgIcon('<polygon points="6 4 20 12 6 20 6 4"></polygon>', 'ico ico-sm'),
+        pause: svgIcon('<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>', 'ico ico-sm'),
+        flag: svgIcon('<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line>', 'ico ico-sm'),
+        flagFilled: '<svg class="ico ico-sm" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>',
+        refresh: svgIcon('<path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>', 'ico ico-sm'),
+        download: svgIcon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>', 'ico ico-sm'),
+        upload: svgIcon('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line>', 'ico ico-sm'),
+        copy: svgIcon('<rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>', 'ico ico-sm'),
+        trash: svgIcon('<polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>', 'ico ico-sm'),
+        eye: svgIcon('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>', 'ico ico-sm'),
+        check: svgIcon('<polyline points="20 6 9 17 4 12"></polyline>', 'ico ico-sm'),
+        x: svgIcon('<line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line>', 'ico ico-sm'),
+        arrowLeft: svgIcon('<line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline>', 'ico ico-sm'),
+        arrowRight: svgIcon('<line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline>', 'ico ico-sm'),
+        clock: svgIcon('<circle cx="12" cy="12" r="9"></circle><polyline points="12 7 12 12 15 14"></polyline>', 'ico ico-sm'),
+        search: svgIcon('<circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line>'),
+        book: svgIcon('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>', 'ico ico-sm'),
+        alert: svgIcon('<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line>', 'ico ico-lg'),
+        checkCircle: svgIcon('<circle cx="12" cy="12" r="9"></circle><polyline points="8.5 12.5 11 15 16 9.5"></polyline>'),
+        xCircle: svgIcon('<circle cx="12" cy="12" r="9"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line>')
+      };
+
+      const appMain = document.getElementById("appMain");
+      const modalRoot = document.getElementById("modalRoot");
+      const toastContainer = document.getElementById("toastContainer");
+      const btnHomeLogo = document.getElementById("btnHomeLogo");
+      const navTabHome = document.getElementById("navTabHome");
+      const navTabExplorer = document.getElementById("navTabExplorer");
+      const headerStreakPill = document.getElementById("headerStreakPill");
+      const btnThemeToggle = document.getElementById("btnThemeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const importFileInput = document.getElementById("importFileInput");
+
+      let rawBanks = [];
+      let allQuestions = [];
+      let questionById = new Map();
+      let bankById = new Map();
+      let dataError = null;
+      let hasDomainData = false;
+
+      let state = loadState();
+      let currentView = "dashboard"; // "dashboard" | "explorer" | "quiz" | "results"
+      let activeSession = null;
+      let viewingAttempt = null;
+      let viewingAttemptIsHistorical = false;
+      let reviewFilter = "all";
+      let timerInterval = null;
+      let inlineHintMsg = "";
+      let activeModalClose = null;
+
+      let expState = {
+        query: "",
+        bankId: "all",
+        domain: "all",
+        status: "all",
+        expandedIds: new Set(),
+        revealedIds: new Set()
+      };
+
+      // ---------- Safe Storage ----------
+      function defaultState() {
+        return { version: 1, theme: "dark", history: [], questionStatus: {}, notes: {}, studyDays: [], inProgress: null };
+      }
+
+      function loadState() {
+        try {
+          const raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== "object") return defaultState();
+          return {
+            version: 1,
+            theme: parsed.theme === "light" ? "light" : "dark",
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            questionStatus: parsed.questionStatus && typeof parsed.questionStatus === "object" ? parsed.questionStatus : {},
+            notes: parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {},
+            studyDays: Array.isArray(parsed.studyDays) ? parsed.studyDays.filter(d => typeof d === "string") : [],
+            inProgress: parsed.inProgress && typeof parsed.inProgress === "object" ? parsed.inProgress : null
+          };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        catch { showToast("No se pudo guardar en localStorage.", "error"); }
+      }
+
+      function applyTheme(theme) {
+        const t = theme === "light" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", t);
+        themeIcon.innerHTML = t === "dark" ? ICONS.sun : ICONS.moon;
+        btnThemeToggle.title = t === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === "dark" ? "light" : "dark";
+        applyTheme(state.theme);
+        saveState();
+      }
+
+      // ---------- Date & Streak ----------
+      function getLocalDayKey(dateObj) {
+        const d = dateObj instanceof Date ? dateObj : new Date(dateObj || Date.now());
+        if (isNaN(d.getTime())) return "";
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+
+      function addStudyDayToday() {
+        const today = getLocalDayKey(new Date());
+        if (!today) return;
+        if (!Array.isArray(state.studyDays)) state.studyDays = [];
+        if (!state.studyDays.includes(today)) {
+          state.studyDays.push(today);
+          state.studyDays.sort();
+        }
+      }
+
+      function computeStudyStreak() {
+        const set = new Set(Array.isArray(state.studyDays) ? state.studyDays : []);
+        for (const h of state.history) {
+          if (h && h.timestamp) {
+            const dk = getLocalDayKey(new Date(h.timestamp));
+            if (dk) set.add(dk);
+          }
+        }
+        if (set.size === 0) return 0;
+        const now = new Date();
+        let cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (!set.has(getLocalDayKey(cursor))) {
+          cursor.setDate(cursor.getDate() - 1);
+          if (!set.has(getLocalDayKey(cursor))) return 0;
+        }
+        let streak = 0;
+        while (set.has(getLocalDayKey(cursor))) {
+          streak++;
+          cursor.setDate(cursor.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function updateStreakPill() {
+        const streak = computeStudyStreak();
+        headerStreakPill.classList.toggle("active", streak > 0);
+        headerStreakPill.innerHTML = ICONS.flame + ' <span>' + (streak > 0 ? streak + ' d' : '0 d') + '</span>';
+        headerStreakPill.title = streak > 0
+          ? streak + ' día' + (streak === 1 ? '' : 's') + ' seguido' + (streak === 1 ? '' : 's') + ' estudiando'
+          : 'Completa una tanda para iniciar tu racha';
+      }
+
+      // ---------- Escaping & Formatting ----------
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderInlineMd(raw) {
+        const text = String(raw == null ? "" : raw);
+        const re = /`([^`\n]+)`/g;
+        let out = "";
+        let last = 0;
+        let m;
+        function fmtSegment(seg) {
+          return escapeHtml(seg)
+            .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*([^*\n]+)\*/g, "<em>$1</em>");
+        }
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > last) out += fmtSegment(text.slice(last, m.index));
+          out += '<code class="inline-code">' + escapeHtml(m[1]) + '</code>';
+          last = re.lastIndex;
+        }
+        if (last < text.length) out += fmtSegment(text.slice(last));
+        return out;
+      }
+
+      function highlightCodeHtml(raw) {
+        const text = String(raw == null ? "" : raw);
+        const trimmed = text.trim();
+        let looksJson = false;
+        if ((trimmed.startsWith("{") && trimmed.endsWith("}")) || (trimmed.startsWith("[") && trimmed.endsWith("]"))) {
+          try { JSON.parse(trimmed); looksJson = true; } catch { looksJson = false; }
+        }
+        if (!looksJson) return escapeHtml(text);
+
+        const re = /("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)|([\{\}\[\],:])/g;
+        let out = "";
+        let lastIdx = 0;
+        let m;
+        while ((m = re.exec(text)) !== null) {
+          if (m.index > lastIdx) out += escapeHtml(text.slice(lastIdx, m.index));
+          if (m[1] !== undefined) {
+            out += m[2] !== undefined
+              ? '<span class="tok-key">' + escapeHtml(m[1]) + '</span>' + escapeHtml(m[2])
+              : '<span class="tok-str">' + escapeHtml(m[1]) + '</span>';
+          } else if (m[3] !== undefined) {
+            out += '<span class="tok-kw">' + escapeHtml(m[3]) + '</span>';
+          } else if (m[4] !== undefined) {
+            out += '<span class="tok-num">' + escapeHtml(m[4]) + '</span>';
+          } else if (m[5] !== undefined) {
+            out += '<span class="tok-punct">' + escapeHtml(m[5]) + '</span>';
+          } else {
+            out += escapeHtml(m[0]);
+          }
+          lastIdx = re.lastIndex;
+        }
+        if (lastIdx < text.length) out += escapeHtml(text.slice(lastIdx));
+        return out;
+      }
+
+      function formatPromptHtml(prompt) {
+        const text = String(prompt || "").replace(/\r\n/g, "\n").trim();
+        if (!text) return "";
+        return text.split(/\n{2,}/).map(p => "<p>" + escapeHtml(p).replace(/\n/g, "<br>") + "</p>").join("");
+      }
+
+      function renderQuestionStemHtml(q, includeCopyBtn, copyBtnId) {
+        let html = '<div class="q-prompt">' + formatPromptHtml(q.prompt) + '</div>';
+        if (q.codeBlock) {
+          html +=
+            '<div class="code-wrap">' +
+              '<div class="code-head">' +
+                '<span>JSON</span>' +
+                (includeCopyBtn ? '<button type="button" class="code-copy-btn" ' + (copyBtnId ? 'id="' + escapeHtml(copyBtnId) + '"' : 'data-copy-code-q="' + escapeHtml(q.id) + '"') + '>' + ICONS.copy + ' Copiar</button>' : '') +
+              '</div>' +
+              '<pre class="code-block"><code>' + highlightCodeHtml(q.codeBlock) + '</code></pre>' +
+            '</div>';
+        }
+        if (q.promptAfter) {
+          html += '<div class="q-prompt-after">' + escapeHtml(q.promptAfter) + '</div>';
+        }
+        return html;
+      }
+
+      function renderDomainBadge(domainCode) {
+        const d = DOMAINS[domainCode];
+        if (!d) return "";
+        return '<span class="badge badge-neutral" title="' + escapeHtml(d.name) + ' (' + d.weight + '%)">' + escapeHtml(d.code) + ' · ' + escapeHtml(d.esName) + '</span>';
+      }
+
+      function renderServiceChips(services) {
+        if (!Array.isArray(services) || services.length === 0) return "";
+        return '<span class="services-row">' + services.map(s => '<span class="service-chip">' + escapeHtml(s) + '</span>').join("") + '</span>';
+      }
+
+      function renderNotesEditorHtml(qId, openByDefault) {
+        const currentNote = state.notes[qId] || "";
+        const hasNote = currentNote.trim().length > 0;
+        const shouldOpen = !!openByDefault || hasNote;
+        return (
+          '<details class="notes-box"' + (shouldOpen ? " open" : "") + ' data-note-details="' + escapeHtml(qId) + '">' +
+            '<summary>' +
+              '<span class="notes-summary-left">' + ICONS.note + ' Mis apuntes ' + (hasNote ? '(con nota)' : '') + '</span>' +
+              '<span class="notes-saved" data-note-status="' + escapeHtml(qId) + '">' + (hasNote ? ICONS.check + ' Guardado' : '') + '</span>' +
+            '</summary>' +
+            '<div class="notes-inner">' +
+              '<textarea class="notes-textarea" data-note-input="' + escapeHtml(qId) + '" placeholder="Anota el criterio clave, diferencias entre servicios o puntos a repasar...">' + escapeHtml(currentNote) + '</textarea>' +
+            '</div>' +
+          '</details>'
+        );
+      }
+
+      function bindNotesEditors(rootEl) {
+        const container = rootEl || appMain;
+        container.querySelectorAll("[data-note-input]").forEach(ta => {
+          ta.addEventListener("input", () => {
+            const qId = ta.getAttribute("data-note-input");
+            const val = ta.value;
+            if (val.trim().length > 0) state.notes[qId] = val;
+            else delete state.notes[qId];
+            saveState();
+            const statusEl = container.querySelector('[data-note-status="' + CSS.escape(qId) + '"]');
+            if (statusEl) statusEl.innerHTML = val.trim().length > 0 ? ICONS.check + ' Guardado' : '';
+          });
+        });
+      }
+
+      function buildQuestionMarkdownNote(q) {
+        const d = DOMAINS[q.domain];
+        const heading = "### " + (d ? (d.code + " – " + d.esName + " · ") : "") + q.bankShortName + " #" + q.number + (q.title && q.title !== ("Question " + q.number) ? " (" + q.title + ")" : "");
+        const lines = [heading];
+        if (Array.isArray(q.services) && q.services.length > 0) {
+          lines.push("- **Servicios:** " + q.services.map(s => "`" + s + "`").join(", "));
+        }
+        const promptOneLine = [q.prompt, q.promptAfter].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+        lines.push("- **Pregunta:** " + promptOneLine);
+        const correctTexts = q.correctKeys.map(k => {
+          const opt = q.options.find(o => o.key === k);
+          return "**" + k + "**" + (opt ? " — " + opt.text.replace(/\s+/g, " ").trim() : "");
+        });
+        lines.push("- **Respuesta correcta:** " + correctTexts.join(" / "));
+        if (q.explanation) lines.push("- **Explicación:** " + q.explanation.trim());
+        const note = (state.notes[q.id] || "").trim();
+        if (note) lines.push("- **Mis apuntes:** " + note.replace(/\n+/g, " "));
+        return lines.join("\n");
+      }
+
+      function renderExplanationBoxHtml(q, outcomeClass, labelText) {
+        const d = DOMAINS[q.domain];
+        const hasServices = Array.isArray(q.services) && q.services.length > 0;
+        const hasExp = !!q.explanation;
+        if (!d && !hasServices && !hasExp) return "";
+        return (
+          '<div class="callout ' + (outcomeClass || "") + '">' +
+            '<div class="callout-head">' +
+              '<span class="callout-title">' + ICONS.book + ' ' + escapeHtml(labelText || "Explicación del profe") + '</span>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' +
+                (d ? renderDomainBadge(q.domain) : '') +
+                '<button type="button" class="btn btn-xs btn-outline" data-copy-note-md="' + escapeHtml(q.id) + '">' + ICONS.copy + ' Copiar apunte MD</button>' +
+              '</div>' +
+            '</div>' +
+            (hasServices ? '<div style="margin-bottom:6px;">' + renderServiceChips(q.services) + '</div>' : '') +
+            (hasExp ? '<p>' + renderInlineMd(q.explanation) + '</p>' : '') +
+          '</div>'
+        );
+      }
+
+      function bindCopyNoteButtons(rootEl) {
+        const container = rootEl || appMain;
+        container.querySelectorAll("[data-copy-note-md]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const q = questionById.get(btn.getAttribute("data-copy-note-md"));
+            if (!q) return;
+            copyToClipboard(buildQuestionMarkdownNote(q), "Apunte Markdown copiado.");
+          });
+        });
+        container.querySelectorAll("[data-copy-code-q]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const q = questionById.get(btn.getAttribute("data-copy-code-q"));
+            if (!q || !q.codeBlock) return;
+            copyToClipboard(q.codeBlock, "Bloque de código copiado.");
+          });
+        });
+      }
+
+      function formatDuration(totalSeconds) {
+        const sec = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+        const h = Math.floor(sec / 3600);
+        const m = Math.floor((sec % 3600) / 60);
+        const s = sec % 60;
+        const pad = n => String(n).padStart(2, "0");
+        return h > 0 ? h + ":" + pad(m) + ":" + pad(s) : pad(m) + ":" + pad(s);
+      }
+
+      function formatDateTime(iso) {
+        try {
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return "—";
+          return d.toLocaleString("es-ES", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+        } catch { return "—"; }
+      }
+
+      function formatShortDate(iso) {
+        try {
+          const d = new Date(iso);
+          if (isNaN(d.getTime())) return "";
+          return d.toLocaleDateString("es-ES", { day: "2-digit", month: "2-digit" });
+        } catch { return ""; }
+      }
+
+      function formatIsoDate(iso) {
+        try {
+          const d = new Date(iso || Date.now());
+          if (isNaN(d.getTime())) return new Date().toISOString().slice(0, 10);
+          return d.toISOString().slice(0, 10);
+        } catch { return ""; }
+      }
+
+      function shuffle(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function uid(prefix) {
+        return prefix + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
+      }
+
+      function modeLabel(mode) {
+        if (mode === "study") return "Estudio";
+        if (mode === "review") return "Repaso";
+        return "Examen";
+      }
+
+      function showToast(message, type) {
+        const el = document.createElement("div");
+        el.className = "toast " + (type || "info");
+        el.textContent = message;
+        toastContainer.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 200ms ease";
+          setTimeout(() => el.remove(), 220);
+        }, 3100);
+      }
+
+      function copyToClipboard(text, successMsg) {
+        const ok = () => showToast(successMsg || "Copiado al portapapeles.", "success");
+        const fail = () => showToast("No se pudo copiar automáticamente.", "error");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(ok).catch(() => fallbackCopy(text, ok, fail));
+        } else {
+          fallbackCopy(text, ok, fail);
+        }
+      }
+
+      function fallbackCopy(text, ok, fail) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          const res = document.execCommand("copy");
+          ta.remove();
+          if (res) ok(); else fail();
+        } catch { fail(); }
+      }
+
+      function arraysEqualKeys(a, b) {
+        const sa = a.slice().sort();
+        const sb = b.slice().sort();
+        if (sa.length !== sb.length) return false;
+        for (let i = 0; i < sa.length; i++) if (sa[i] !== sb[i]) return false;
+        return true;
+      }
+
+      function evaluateOutcome(q, selectedKeys, isDontKnow) {
+        if (isDontKnow) return "dontknow";
+        if (!Array.isArray(selectedKeys) || selectedKeys.length === 0) return "unanswered";
+        return arraysEqualKeys(selectedKeys, Array.isArray(q.correctKeys) ? q.correctKeys : []) ? "correct" : "wrong";
+      }
+
+      function inferDomainFallback(category) {
+        if (!category) return null;
+        const c = String(category).toLowerCase();
+        if (c.includes("secure")) return "D1";
+        if (c.includes("resilient")) return "D2";
+        if (c.includes("high-performing") || c.includes("performing")) return "D3";
+        if (c.includes("cost")) return "D4";
+        return null;
+      }
+
+      // ---------- Data Init ----------
+      function initData() {
+        const data = window.AWS_TESTS_DATA;
+        if (!Array.isArray(data) || data.length === 0) {
+          dataError = "No se encontró window.AWS_TESTS_DATA. Verifica que ./tests-data.js existe en la misma carpeta que centro-tests.html.";
+          return;
+        }
+        rawBanks = [];
+        allQuestions = [];
+        questionById.clear();
+        bankById.clear();
+        hasDomainData = false;
+
+        let globalIndex = 1;
+        for (const bank of data) {
+          if (!bank || !bank.id || !Array.isArray(bank.questions)) continue;
+          const cleanBank = {
+            id: String(bank.id),
+            name: String(bank.name || bank.id),
+            shortName: String(bank.shortName || bank.name || bank.id),
+            sourceFile: String(bank.sourceFile || ""),
+            description: String(bank.description || ""),
+            questions: []
+          };
+          for (const q of bank.questions) {
+            if (!q || !q.id) continue;
+            const dom = (q.domain && DOMAINS[q.domain]) ? String(q.domain) : inferDomainFallback(q.category);
+            if (dom) hasDomainData = true;
+            const norm = {
+              id: String(q.id),
+              bankId: cleanBank.id,
+              bankShortName: cleanBank.shortName,
+              number: Number(q.number) || (cleanBank.questions.length + 1),
+              globalNumber: globalIndex++,
+              title: q.title ? String(q.title) : ("Pregunta " + (q.number || "")),
+              category: q.category ? String(q.category) : null,
+              domain: dom,
+              services: Array.isArray(q.services) ? q.services.map(s => String(s)).filter(Boolean) : [],
+              hint: q.hint ? String(q.hint) : null,
+              explanation: q.explanation ? String(q.explanation) : null,
+              prompt: String(q.prompt || ""),
+              codeBlock: q.codeBlock != null && String(q.codeBlock).length > 0 ? String(q.codeBlock) : null,
+              promptAfter: q.promptAfter != null && String(q.promptAfter).trim().length > 0 ? String(q.promptAfter).trim() : null,
+              selectCount: Math.max(1, Number(q.selectCount) || (Array.isArray(q.correctKeys) && q.correctKeys.length > 0 ? q.correctKeys.length : 1)),
+              options: Array.isArray(q.options) ? q.options.map(o => ({ key: String(o.key), text: String(o.text) })) : [],
+              correctKeys: Array.isArray(q.correctKeys) ? q.correctKeys.map(k => String(k)) : []
+            };
+            cleanBank.questions.push(norm);
+            allQuestions.push(norm);
+            questionById.set(norm.id, norm);
+          }
+          rawBanks.push(cleanBank);
+          bankById.set(cleanBank.id, cleanBank);
+        }
+        if (allQuestions.length === 0) dataError = "El archivo ./tests-data.js no contiene preguntas válidas.";
+      }
+
+      function getAllBanksWithCombined() {
+        return rawBanks.concat([{
+          id: "all",
+          name: "Todos los tests",
+          shortName: "Todos",
+          sourceFile: "",
+          description: "Banco combinado (" + rawBanks.map(b => b.shortName + " " + b.questions.length).join(" + ") + ").",
+          questions: allQuestions,
+          isCombined: true
+        }]);
+      }
+
+      function getBank(bankId) {
+        if (bankId === "all") return { id: "all", name: "Todos los tests", shortName: "Todos", description: "Banco combinado", questions: allQuestions, isCombined: true };
+        return bankById.get(bankId) || null;
+      }
+
+      function filterQuestionsByStatus(pool, statusFilter) {
+        if (!statusFilter || statusFilter === "all") return pool;
+        return pool.filter(q => {
+          const st = state.questionStatus[q.id];
+          if (statusFilter === "unseen") return !st;
+          if (statusFilter === "pending") return st && (st.status === "wrong" || st.status === "dontknow");
+          if (statusFilter === "wrong") return st && st.status === "wrong";
+          if (statusFilter === "dontknow") return st && st.status === "dontknow";
+          if (statusFilter === "correct") return st && st.status === "correct";
+          if (statusFilter === "withnotes") return !!(state.notes[q.id] && state.notes[q.id].trim().length > 0);
+          return true;
+        });
+      }
+
+      function getBankStats(bank) {
+        const ids = new Set(bank.questions.map(q => q.id));
+        const attempts = state.history.filter(h => bank.id === "all" ? true : h.bankId === bank.id)
+          .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+        const lastAttempt = attempts.length > 0 ? attempts[0] : null;
+        const bestScore = attempts.length > 0 ? Math.max(...attempts.map(a => Number(a.scorePct) || 0)) : null;
+
+        let correct = 0, wrong = 0, dontknow = 0;
+        for (const id of ids) {
+          const st = state.questionStatus[id];
+          if (!st) continue;
+          if (st.status === "correct") correct++;
+          else if (st.status === "wrong") wrong++;
+          else if (st.status === "dontknow") dontknow++;
+        }
+        return { total: bank.questions.length, attemptsCount: attempts.length, lastScore: lastAttempt ? lastAttempt.scorePct : null, bestScore, correct, wrong, dontknow, pending: wrong + dontknow };
+      }
+
+      function getDomainStats() {
+        return DOMAIN_KEYS.map(code => {
+          const d = DOMAINS[code];
+          const qs = allQuestions.filter(q => q.domain === code);
+          let correct = 0, wrong = 0, dontknow = 0;
+          for (const q of qs) {
+            const st = state.questionStatus[q.id];
+            if (!st) continue;
+            if (st.status === "correct") correct++;
+            else if (st.status === "wrong") wrong++;
+            else if (st.status === "dontknow") dontknow++;
+          }
+          const attempted = correct + wrong + dontknow;
+          return {
+            code, name: d.name, esName: d.esName, weight: d.weight,
+            total: qs.length, correct, wrong, dontknow,
+            pending: wrong + dontknow,
+            masteryPct: qs.length > 0 ? Math.round((correct / qs.length) * 100) : 0,
+            attempted
+          };
+        });
+      }
+
+      function pickWeakestDomain(domainStats) {
+        const available = domainStats.filter(d => d.total > 0);
+        if (available.length === 0) return null;
+        const withPending = available.filter(d => d.pending > 0);
+        if (withPending.length > 0) {
+          return withPending.slice().sort((a, b) => {
+            const scoreA = (a.pending / a.total) * (a.weight / 20);
+            const scoreB = (b.pending / b.total) * (b.weight / 20);
+            if (Math.abs(scoreB - scoreA) > 0.01) return scoreB - scoreA;
+            return b.pending - a.pending;
+          })[0];
+        }
+        return available.slice().sort((a, b) => a.masteryPct !== b.masteryPct ? a.masteryPct - b.masteryPct : b.weight - a.weight)[0];
+      }
+
+      function getSortedHistoryDesc() {
+        return state.history.slice().sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+      }
+
+      function buildMentorAdvice(globalStats, domainStats, weakestDomain) {
+        const desc = getSortedHistoryDesc();
+        const lastAtt = desc.length > 0 ? desc[0] : null;
+        const total = allQuestions.length;
+
+        if (globalStats.totalAttempts === 0) {
+          return {
+            tag: "Inicio recomendado",
+            title: "Comienza con una tanda corta en Modo Estudio",
+            text: "Tienes " + total + " preguntas preparadas con pistas guiadas, explicaciones en español y cuaderno de apuntes. Un bloque de 10 preguntas es ideal para calibrar tu punto de partida.",
+            ctaLabel: "Empezar tanda diaria (10)",
+            action: () => openConfigurator("all", { mode: "study", countChoice: "10", shuffleQuestions: true, labelOverride: "Tanda diaria recomendada" })
+          };
+        }
+        if (globalStats.pending >= 6) {
+          return {
+            tag: "Repaso prioritario",
+            title: "Resuelve tus " + globalStats.pending + " preguntas pendientes",
+            text: "Tienes " + globalStats.wrong + " fallada" + (globalStats.wrong === 1 ? "" : "s") + " y " + globalStats.dontknow + " marcada" + (globalStats.dontknow === 1 ? "" : "s") + " como «No lo sé». Repasarlas ahora con feedback inmediato consolida el criterio de examen.",
+            ctaLabel: "Repasar pendientes (" + Math.min(15, globalStats.pending) + ")",
+            action: () => openConfigurator("all", { reviewMode: true, countChoice: globalStats.pending <= 15 ? "all" : "15", labelOverride: "Repaso guiado" })
+          };
+        }
+        if (lastAtt && lastAtt.scorePct < PASS_THRESHOLD && weakestDomain && weakestDomain.total > 0) {
+          return {
+            tag: "Foco de mejora",
+            title: "Último intento en " + lastAtt.scorePct + "% — refuerza " + weakestDomain.code,
+            text: "Estás a " + (PASS_THRESHOLD - lastAtt.scorePct) + " puntos del umbral oficial (72%). Tu dominio prioritario ahora es " + weakestDomain.esName + " (" + weakestDomain.correct + "/" + weakestDomain.total + " dominadas, peso " + weakestDomain.weight + "%).",
+            ctaLabel: "Practicar " + weakestDomain.code + " · " + weakestDomain.esName,
+            action: () => openConfigurator("all", { domainFilter: weakestDomain.code, mode: "study", countChoice: weakestDomain.total >= 10 ? "10" : "all", labelOverride: "Refuerzo " + weakestDomain.code + " – " + weakestDomain.esName })
+          };
+        }
+        if (globalStats.unseen > 0) {
+          const batch = Math.min(15, globalStats.unseen);
+          return {
+            tag: "Cobertura",
+            title: "Quedan " + globalStats.unseen + " preguntas sin ver",
+            text: (lastAtt ? "Buen ritmo en tu último intento (" + lastAtt.scorePct + "%). " : "") + "Continúa ampliando cobertura sobre preguntas nuevas para acercarte al 100% del banco.",
+            ctaLabel: "Practicar " + batch + " sin ver",
+            action: () => openConfigurator("all", { statusFilter: "unseen", mode: "study", countChoice: String(batch), shuffleQuestions: true, labelOverride: "Preguntas sin ver" })
+          };
+        }
+        if (globalStats.pending > 0) {
+          return {
+            tag: "Recta final",
+            title: "Solo " + globalStats.pending + " pendiente" + (globalStats.pending === 1 ? "" : "s") + " para completar el banco",
+            text: "Ya has recorrido las " + total + " preguntas. Un repaso breve dejará tu indicador de dominio al 100%.",
+            ctaLabel: "Repasar pendientes (" + globalStats.pending + ")",
+            action: () => openConfigurator("all", { reviewMode: true, countChoice: "all", labelOverride: "Repaso final" })
+          };
+        }
+        return {
+          tag: "Simulacro",
+          title: "Has dominado las " + total + " preguntas del banco",
+          text: "Consolida precisión y gestión del tiempo con un mini-simulacro de 25 preguntas en Modo Examen con cuenta atrás.",
+          ctaLabel: "Iniciar mini-simulacro (25)",
+          action: () => openConfigurator("all", { mode: "exam", countChoice: "25", shuffleQuestions: true, shuffleOptions: true, timerType: "countdown", labelOverride: "Mini-simulacro Modo Examen" })
+        };
+      }
+
+      function rebuildQuestionStatusFromHistory() {
+        const map = {};
+        const sorted = state.history.slice().sort((a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime());
+        for (const att of sorted) {
+          if (!Array.isArray(att.items)) continue;
+          for (const item of att.items) {
+            if (!item || !item.questionId) continue;
+            if (item.outcome !== "correct" && item.outcome !== "wrong" && item.outcome !== "dontknow") continue;
+            const prev = map[item.questionId] || { status: item.outcome, attempts: 0, correctCount: 0, wrongCount: 0, dontknowCount: 0, lastAttemptAt: att.timestamp };
+            prev.status = item.outcome;
+            prev.attempts += 1;
+            if (item.outcome === "correct") prev.correctCount += 1;
+            else if (item.outcome === "wrong") prev.wrongCount += 1;
+            else if (item.outcome === "dontknow") prev.dontknowCount += 1;
+            prev.lastAttemptAt = att.timestamp;
+            map[item.questionId] = prev;
+          }
+        }
+        state.questionStatus = map;
+      }
+
+      function recordAttemptInState(attempt) {
+        state.history.unshift(attempt);
+        addStudyDayToday();
+        for (const item of attempt.items) {
+          if (item.outcome !== "correct" && item.outcome !== "wrong" && item.outcome !== "dontknow") continue;
+          const prev = state.questionStatus[item.questionId] || { status: item.outcome, attempts: 0, correctCount: 0, wrongCount: 0, dontknowCount: 0, lastAttemptAt: attempt.timestamp };
+          prev.status = item.outcome;
+          prev.attempts += 1;
+          if (item.outcome === "correct") prev.correctCount += 1;
+          else if (item.outcome === "wrong") prev.wrongCount += 1;
+          else if (item.outcome === "dontknow") prev.dontknowCount += 1;
+          prev.lastAttemptAt = attempt.timestamp;
+          state.questionStatus[item.questionId] = prev;
+        }
+        state.inProgress = null;
+        saveState();
+      }
+
+      // ---------- Evolution Chart (chronological ascending: oldest left -> newest right) ----------
+      function getChronologicalRecentHistory(limit) {
+        const sortedAsc = state.history.slice().sort((a, b) => {
+          const ta = new Date(a && a.timestamp).getTime() || 0;
+          const tb = new Date(b && b.timestamp).getTime() || 0;
+          return ta - tb;
+        });
+        return sortedAsc.slice(-Math.max(1, limit || 12));
+      }
+
+      function renderEvolutionChartHtml() {
+        const recent = getChronologicalRecentHistory(12);
+        if (recent.length < 2) {
+          return '<div class="chart-empty">Completa al menos <strong>2 tandas</strong> para visualizar la evolución de tus resultados frente al umbral del 72%.</div>';
+        }
+
+        const W = 440, H = 148;
+        const padL = 36, padR = 14, padT = 14, padB = 24;
+        const innerW = W - padL - padR;
+        const innerH = H - padT - padB;
+        const xFor = i => padL + (i / (recent.length - 1)) * innerW;
+        const yFor = pct => padT + innerH - (Math.max(0, Math.min(100, pct)) / 100) * innerH;
+
+        const pts = recent.map((h, i) => ({ x: xFor(i), y: yFor(Number(h.scorePct) || 0), h }));
+        const linePath = pts.map((p, i) => (i === 0 ? "M" : "L") + p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" ");
+        const areaPath = linePath + " L" + pts[pts.length - 1].x.toFixed(1) + "," + (padT + innerH).toFixed(1) + " L" + pts[0].x.toFixed(1) + "," + (padT + innerH).toFixed(1) + " Z";
+        const y100 = yFor(100).toFixed(1);
+        const y72 = yFor(PASS_THRESHOLD).toFixed(1);
+        const y50 = yFor(50).toFixed(1);
+        const y0 = yFor(0).toFixed(1);
+
+        const circles = pts.map(p => {
+          const pass = (Number(p.h.scorePct) || 0) >= PASS_THRESHOLD;
+          const tip = formatShortDate(p.h.timestamp) + " · " + p.h.bankName + " (" + modeLabel(p.h.mode) + "): " + p.h.scorePct + "%";
+          return '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="3.6" fill="' + (pass ? "var(--success)" : "var(--danger)") + '" stroke="var(--surface)" stroke-width="1.8"><title>' + escapeHtml(tip) + '</title></circle>';
+        }).join("");
+
+        return (
+          '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;max-height:165px;" role="img" aria-label="Evolución cronológica de puntuaciones frente al umbral 72%">' +
+            '<defs>' +
+              '<linearGradient id="evoArea" x1="0" y1="0" x2="0" y2="1">' +
+                '<stop offset="0%" stop-color="var(--accent)" stop-opacity="0.18"/>' +
+                '<stop offset="100%" stop-color="var(--accent)" stop-opacity="0"/>' +
+              '</linearGradient>' +
+            '</defs>' +
+            '<line x1="' + padL + '" y1="' + y100 + '" x2="' + (W - padR) + '" y2="' + y100 + '" stroke="var(--border)" stroke-width="1"/>' +
+            '<line x1="' + padL + '" y1="' + y50 + '" x2="' + (W - padR) + '" y2="' + y50 + '" stroke="var(--border)" stroke-width="1"/>' +
+            '<line x1="' + padL + '" y1="' + y0 + '" x2="' + (W - padR) + '" y2="' + y0 + '" stroke="var(--border)" stroke-width="1"/>' +
+            '<line x1="' + padL + '" y1="' + y72 + '" x2="' + (W - padR) + '" y2="' + y72 + '" stroke="var(--success)" stroke-width="1.2" stroke-dasharray="4,4"/>' +
+            '<text x="' + (padL - 6) + '" y="' + (Number(y100) + 3).toFixed(1) + '" font-size="9" fill="var(--text-subtle)" text-anchor="end">100%</text>' +
+            '<text x="' + (padL - 6) + '" y="' + (Number(y72) + 3).toFixed(1) + '" font-size="9" font-weight="600" fill="var(--success-text)" text-anchor="end">72%</text>' +
+            '<text x="' + (padL - 6) + '" y="' + (Number(y50) + 3).toFixed(1) + '" font-size="9" fill="var(--text-subtle)" text-anchor="end">50%</text>' +
+            '<text x="' + (padL - 6) + '" y="' + (Number(y0) + 3).toFixed(1) + '" font-size="9" fill="var(--text-subtle)" text-anchor="end">0%</text>' +
+            '<path d="' + areaPath + '" fill="url(#evoArea)"/>' +
+            '<path d="' + linePath + '" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+            circles +
+            '<text x="' + pts[0].x.toFixed(1) + '" y="' + (H - 6) + '" font-size="9.5" fill="var(--text-subtle)" text-anchor="start">' + escapeHtml(formatShortDate(pts[0].h.timestamp)) + '</text>' +
+            '<text x="' + pts[pts.length - 1].x.toFixed(1) + '" y="' + (H - 6) + '" font-size="9.5" fill="var(--text-subtle)" text-anchor="end">' + escapeHtml(formatShortDate(pts[pts.length - 1].h.timestamp)) + '</text>' +
+          '</svg>'
+        );
+      }
+
+      // ---------- Modals ----------
+      function openModal(html, opts) {
+        closeModal();
+        const o = opts || {};
+        modalRoot.innerHTML =
+          '<div class="modal-backdrop" id="modalBackdrop">' +
+            '<div class="modal ' + (o.size === "sm" ? "modal-sm" : "") + '" role="dialog" aria-modal="true">' + html + '</div>' +
+          '</div>';
+        const backdrop = document.getElementById("modalBackdrop");
+        if (!o.preventBackdropClose) backdrop.addEventListener("click", (e) => { if (e.target === backdrop) closeModal(); });
+        activeModalClose = o.onClose || null;
+      }
+
+      function closeModal() {
+        modalRoot.innerHTML = "";
+        if (typeof activeModalClose === "function") { const fn = activeModalClose; activeModalClose = null; fn(); }
+      }
+
+      function openConfirmModal(opts) {
+        openModal(
+          '<div class="modal-head">' +
+            '<div><h3 class="modal-title">' + escapeHtml(opts.title) + '</h3>' + (opts.subtitle ? '<p class="modal-sub">' + escapeHtml(opts.subtitle) + '</p>' : '') + '</div>' +
+            '<button type="button" class="btn btn-icon btn-ghost" data-modal-cancel aria-label="Cerrar">' + ICONS.x + '</button>' +
+          '</div>' +
+          '<p style="margin:0;color:var(--text-secondary);font-size:0.88rem;line-height:1.55;">' + escapeHtml(opts.message) + '</p>' +
+          '<div class="modal-footer">' +
+            (opts.secondaryLabel ? '<button type="button" class="btn btn-outline" id="confirmSecondaryBtn">' + escapeHtml(opts.secondaryLabel) + '</button>' : '') +
+            '<button type="button" class="btn btn-ghost" data-modal-cancel>' + escapeHtml(opts.cancelLabel || "Cancelar") + '</button>' +
+            '<button type="button" class="btn ' + (opts.confirmClass || "btn-accent") + '" id="confirmOkBtn">' + escapeHtml(opts.confirmLabel || "Confirmar") + '</button>' +
+          '</div>',
+          { size: "sm" }
+        );
+        modalRoot.querySelectorAll("[data-modal-cancel]").forEach(b => b.addEventListener("click", closeModal));
+        if (opts.secondaryLabel && opts.onSecondary) {
+          document.getElementById("confirmSecondaryBtn").addEventListener("click", () => { closeModal(); opts.onSecondary(); });
+        }
+        document.getElementById("confirmOkBtn").addEventListener("click", () => { closeModal(); if (opts.onConfirm) opts.onConfirm(); });
+      }
+
+      // ---------- Timer ----------
+      function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+
+      function startTimer() {
+        stopTimer();
+        timerInterval = setInterval(() => {
+          if (currentView !== "quiz" || !activeSession || activeSession.paused) return;
+          activeSession.elapsedSeconds += 1;
+          if (activeSession.timerType === "countdown" && activeSession.countdownTotal > 0) {
+            const rem = activeSession.countdownTotal - activeSession.elapsedSeconds;
+            if (rem <= 0) {
+              activeSession.elapsedSeconds = activeSession.countdownTotal;
+              updateTimerUI();
+              stopTimer();
+              showToast("Tiempo finalizado. Corrigiendo la tanda.", "info");
+              finishSession();
+              return;
+            }
+          }
+          if (activeSession.elapsedSeconds % 5 === 0) persistInProgress();
+          updateTimerUI();
+        }, 1000);
+      }
+
+      function updateTimerUI() {
+        const el = document.getElementById("quizTimerText");
+        const box = document.getElementById("quizTimerBox");
+        if (!el || !box || !activeSession) return;
+        if (activeSession.timerType === "countdown" && activeSession.countdownTotal > 0) {
+          const rem = Math.max(0, activeSession.countdownTotal - activeSession.elapsedSeconds);
+          el.textContent = formatDuration(rem);
+          box.classList.toggle("urgent", rem <= 60 && !activeSession.paused);
+        } else {
+          el.textContent = formatDuration(activeSession.elapsedSeconds);
+          box.classList.remove("urgent");
+        }
+        box.classList.toggle("paused", !!activeSession.paused);
+      }
+
+      function persistInProgress() { state.inProgress = activeSession || null; saveState(); }
+
+      // ---------- Markdown & JSON Export/Import ----------
+      function buildAttemptMarkdown(att) {
+        const date = formatIsoDate(att.timestamp);
+        const statusLabel = att.scorePct >= PASS_THRESHOLD ? "Aprobado" : "Pendiente";
+        const obs = "Modo " + modeLabel(att.mode) + " · Acertadas: " + att.correct + " · Falladas: " + att.wrong + " · No lo sé: " + att.dontknow + (att.unanswered ? " · Sin resp.: " + att.unanswered : "") + " · Tiempo: " + formatDuration(att.elapsedSeconds);
+        return "| " + date + " | " + att.bankName + " (" + att.total + " preg.) | " + att.correct + " / " + att.total + " | " + att.scorePct + "% (" + statusLabel + ") | " + obs + " |";
+      }
+
+      function buildAllHistoryMarkdown() {
+        const sorted = getSortedHistoryDesc();
+        if (sorted.length === 0) return "Sin tandas registradas todavía.";
+        return [
+          "| Fecha | Bloque / Examen | Puntuación | Porcentaje | Observaciones |",
+          "| :--- | :--- | :---: | :---: | :--- |"
+        ].concat(sorted.map(buildAttemptMarkdown)).join("\n");
+      }
+
+      function exportHistoryJson() {
+        const payload = { app: "aws-saa-c03-centro-tests", version: 2, exportedAt: new Date().toISOString(), history: state.history, questionStatus: state.questionStatus, notes: state.notes, studyDays: state.studyDays };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "aws-saa-historial-" + formatIsoDate(new Date().toISOString()) + ".json";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast("Historial y apuntes exportados en JSON.", "success");
+      }
+
+      function handleImportFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ""));
+            if (!parsed || !Array.isArray(parsed.history)) { showToast("JSON inválido: falta el array 'history'.", "error"); return; }
+            const validItems = parsed.history.filter(h => h && h.id && h.timestamp && typeof h.total === "number");
+            const importedNotes = parsed.notes && typeof parsed.notes === "object" ? parsed.notes : {};
+            const importedDays = Array.isArray(parsed.studyDays) ? parsed.studyDays.filter(d => typeof d === "string") : [];
+            const notesCount = Object.keys(importedNotes).length;
+
+            openConfirmModal({
+              title: "Importar historial y apuntes",
+              subtitle: file.name,
+              message: "Se encontraron " + validItems.length + " tandas válidas" + (notesCount > 0 ? " y " + notesCount + " apuntes" : "") + ". «Combinar» añade entradas nuevas sin duplicar; «Reemplazar» sobrescribe tus datos actuales.",
+              confirmLabel: "Combinar con actual",
+              confirmClass: "btn-accent",
+              secondaryLabel: "Reemplazar todo",
+              cancelLabel: "Cancelar",
+              onConfirm: () => {
+                const existingIds = new Set(state.history.map(h => h.id));
+                let added = 0;
+                for (const item of validItems) { if (!existingIds.has(item.id)) { state.history.push(item); existingIds.add(item.id); added++; } }
+                state.history.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+                let addedNotes = 0;
+                for (const k of Object.keys(importedNotes)) {
+                  if (!state.notes[k] && typeof importedNotes[k] === "string" && importedNotes[k].trim()) { state.notes[k] = importedNotes[k]; addedNotes++; }
+                }
+                state.studyDays = Array.from(new Set(state.studyDays.concat(importedDays))).sort();
+                rebuildQuestionStatusFromHistory();
+                saveState();
+                render();
+                showToast("Importadas +" + added + " tandas" + (addedNotes ? " y +" + addedNotes + " apuntes." : "."), "success");
+              },
+              onSecondary: () => {
+                state.history = validItems.slice().sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+                state.notes = Object.assign({}, importedNotes);
+                state.studyDays = Array.from(new Set(importedDays)).sort();
+                rebuildQuestionStatusFromHistory();
+                saveState();
+                render();
+                showToast("Datos reemplazados (" + state.history.length + " tandas).", "success");
+              }
+            });
+          } catch {
+            showToast("Error al leer el archivo JSON.", "error");
+          } finally {
+            importFileInput.value = "";
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      }
+
+      // ---------- Configurator Modal ----------
+      function openConfigurator(bankId, options) {
+        const opts = options || {};
+        const bank = getBank(bankId);
+        if (!bank) return;
+
+        const isReviewPreset = !!opts.reviewMode;
+        const customPool = Array.isArray(opts.customQuestions) ? opts.customQuestions : null;
+        const basePool = customPool || bank.questions;
+
+        const cfg = {
+          mode: isReviewPreset ? "review" : (opts.mode || "study"),
+          feedbackStyle: opts.mode === "exam" ? "exam" : "study",
+          domainFilter: opts.domainFilter || "all",
+          statusFilter: isReviewPreset ? (opts.statusFilter || "pending") : (opts.statusFilter || "all"),
+          countChoice: opts.countChoice || (isReviewPreset ? "all" : "10"),
+          rangeFrom: 1,
+          rangeTo: basePool.length,
+          shuffleQuestions: opts.shuffleQuestions != null ? !!opts.shuffleQuestions : !!isReviewPreset,
+          shuffleOptions: !!opts.shuffleOptions,
+          timerType: opts.timerType || "stopwatch",
+          countdownMinutes: 20,
+          _manualMinutes: false
+        };
+
+        const presets = [
+          { val: "5", label: "Calentamiento (5)" },
+          { val: "10", label: "Diaria (10)" },
+          { val: "15", label: "Bloque (15)" },
+          { val: "25", label: "Mini-sim. (25)" },
+          { val: "all", label: "Todas" },
+          { val: "range", label: "Rango" }
+        ];
+
+        function getFilteredPool() {
+          let p = basePool.slice();
+          if (cfg.domainFilter !== "all") p = p.filter(q => q.domain === cfg.domainFilter);
+          if (!customPool || isReviewPreset) {
+            p = filterQuestionsByStatus(p, customPool && isReviewPreset && cfg.statusFilter === "pending" ? "all" : cfg.statusFilter);
+          }
+          return p;
+        }
+
+        function getPreviewCount(avail) {
+          if (avail === 0) return 0;
+          if (cfg.countChoice === "all") return avail;
+          if (cfg.countChoice === "range") {
+            const f = Math.max(1, Math.min(avail, Math.floor(Number(cfg.rangeFrom) || 1)));
+            const t = Math.max(f, Math.min(avail, Math.floor(Number(cfg.rangeTo) || avail)));
+            return Math.max(1, t - f + 1);
+          }
+          return Math.min(avail, Math.max(1, Number(cfg.countChoice) || avail));
+        }
+
+        function renderModal() {
+          const pool = getFilteredPool();
+          const avail = pool.length;
+          if (cfg.rangeTo > avail || cfg.rangeTo < 1) cfg.rangeTo = Math.max(1, avail);
+          if (cfg.rangeFrom > cfg.rangeTo) cfg.rangeFrom = 1;
+          const preview = getPreviewCount(avail);
+          const suggested = Math.max(1, preview * 2);
+          if (cfg.timerType === "countdown" && !cfg._manualMinutes) cfg.countdownMinutes = suggested;
+          const isRange = cfg.countChoice === "range";
+          const isExamStyle = cfg.mode === "exam" || (cfg.mode === "review" && cfg.feedbackStyle === "exam");
+          const allowFilters = !customPool;
+
+          openModal(
+            '<div class="modal-head">' +
+              '<div><h3 class="modal-title">' + (isReviewPreset ? "Configurar repaso" : "Configurar tanda") + '</h3><p class="modal-sub">' + escapeHtml(opts.labelOverride || bank.name) + ' · ' + basePool.length + ' en origen</p></div>' +
+              '<button type="button" class="btn btn-icon btn-ghost" id="cfgCloseBtn" aria-label="Cerrar">' + ICONS.x + '</button>' +
+            '</div>' +
+
+            (isReviewPreset
+              ? '<div class="field"><label class="field-label">Estilo de corrección</label><div class="mode-grid">' +
+                  '<button type="button" class="mode-card ' + (cfg.feedbackStyle === "study" ? "active" : "") + '" data-fb="study"><strong>Feedback inmediato</strong><span>Pista y explicación al comprobar cada pregunta.</span></button>' +
+                  '<button type="button" class="mode-card ' + (cfg.feedbackStyle === "exam" ? "active" : "") + '" data-fb="exam"><strong>Corrección al final</strong><span>Sin pistas; corrige al terminar la tanda.</span></button>' +
+                '</div></div>'
+              : '<div class="field"><label class="field-label">Modo</label><div class="mode-grid">' +
+                  '<button type="button" class="mode-card ' + (cfg.mode === "study" ? "active" : "") + '" data-mode="study"><strong>Modo Estudio</strong><span>Pista, feedback inmediato y explicación tras comprobar.</span></button>' +
+                  '<button type="button" class="mode-card ' + (cfg.mode === "exam" ? "active" : "") + '" data-mode="exam"><strong>Modo Examen</strong><span>Sin pistas ni feedback hasta el final; temporizador opcional.</span></button>' +
+                '</div></div>'
+            ) +
+
+            (allowFilters && hasDomainData
+              ? '<div class="field"><label class="field-label">Dominio SAA-C03</label><div class="pills-row">' +
+                  '<button type="button" class="choice-pill ' + (cfg.domainFilter === "all" ? "active" : "") + '" data-dom="all">Todos</button>' +
+                  DOMAIN_KEYS.map(c => '<button type="button" class="choice-pill ' + (cfg.domainFilter === c ? "active" : "") + '" data-dom="' + c + '">' + c + ' · ' + DOMAINS[c].weight + '%</button>').join("") +
+                '</div></div>'
+              : '') +
+
+            (allowFilters
+              ? '<div class="field"><label class="field-label">Estado</label><div class="pills-row">' +
+                  [["all", "Todas"], ["unseen", "Nunca vistas"], ["pending", "Falladas o «No lo sé»"], ["wrong", "Solo Falladas"], ["dontknow", "Solo «No lo sé»"]].map(([v, l]) =>
+                    '<button type="button" class="choice-pill ' + (cfg.statusFilter === v ? "active" : "") + '" data-status="' + v + '">' + l + '</button>'
+                  ).join("") +
+                '</div><div class="match-indicator ' + (avail === 0 ? "zero" : "") + '">' + avail + ' pregunta' + (avail === 1 ? "" : "s") + ' coinciden</div></div>'
+              : '') +
+
+            '<div class="field"><label class="field-label">Cantidad</label><div class="pills-row">' +
+              presets.map(pr => {
+                const isNum = !isNaN(Number(pr.val));
+                const dis = (isNum && Number(pr.val) > avail) || (pr.val === "range" && avail < 2) || avail === 0;
+                const lbl = pr.val === "all" ? "Todas (" + avail + ")" : pr.label;
+                return '<button type="button" class="choice-pill ' + (cfg.countChoice === pr.val ? "active" : "") + '" data-count="' + pr.val + '"' + (dis ? " disabled" : "") + '>' + lbl + '</button>';
+              }).join("") +
+            '</div>' +
+            (isRange && avail >= 2
+              ? '<div class="range-row"><span style="font-size:0.81rem;color:var(--text-muted);">Desde</span><input type="number" class="input-num" id="cfgRangeFrom" min="1" max="' + avail + '" value="' + cfg.rangeFrom + '"><span style="font-size:0.81rem;color:var(--text-muted);">hasta</span><input type="number" class="input-num" id="cfgRangeTo" min="1" max="' + avail + '" value="' + cfg.rangeTo + '"></div>'
+              : '') +
+            '<div class="modal-error" id="cfgError"></div></div>' +
+
+            (isExamStyle
+              ? '<div class="field"><label class="field-label">Temporizador</label><div class="pills-row">' +
+                  '<button type="button" class="choice-pill ' + (cfg.timerType === "stopwatch" ? "active" : "") + '" data-timer="stopwatch">Cronómetro</button>' +
+                  '<button type="button" class="choice-pill ' + (cfg.timerType === "countdown" ? "active" : "") + '" data-timer="countdown">Cuenta atrás</button>' +
+                '</div>' +
+                (cfg.timerType === "countdown"
+                  ? '<div class="range-row"><span style="font-size:0.81rem;color:var(--text-muted);">Minutos</span><input type="number" class="input-num" id="cfgCountdownMin" min="1" max="300" value="' + cfg.countdownMinutes + '"><button type="button" class="btn btn-sm btn-ghost" id="cfgUseSuggested">Sugerido (' + suggested + ' min)</button></div>'
+                  : '') +
+              '</div>'
+              : '') +
+
+            '<div class="field"><label class="field-label">Orden</label><div class="toggles-list">' +
+              '<label class="toggle-row"><div><strong>Orden aleatorio</strong><span>Baraja el orden de las preguntas.</span></div><input type="checkbox" class="switch" id="cfgShuffleQ"' + (cfg.shuffleQuestions ? " checked" : "") + '></label>' +
+              '<label class="toggle-row"><div><strong>Mezclar opciones</strong><span>Cambia el orden visual manteniendo las letras originales.</span></div><input type="checkbox" class="switch" id="cfgShuffleOpt"' + (cfg.shuffleOptions ? " checked" : "") + '></label>' +
+            '</div></div>' +
+
+            '<div class="modal-footer">' +
+              '<button type="button" class="btn btn-ghost" id="cfgCancelBtn">Cancelar</button>' +
+              '<button type="button" class="btn btn-accent" id="cfgStartBtn"' + (avail === 0 ? " disabled" : "") + '>' + ICONS.play + ' Iniciar tanda' + (avail > 0 ? " (" + preview + ")" : "") + '</button>' +
+            '</div>'
+          );
+
+          document.getElementById("cfgCloseBtn").addEventListener("click", closeModal);
+          document.getElementById("cfgCancelBtn").addEventListener("click", closeModal);
+          modalRoot.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => { cfg.mode = b.getAttribute("data-mode"); cfg.feedbackStyle = cfg.mode === "exam" ? "exam" : "study"; cfg._manualMinutes = false; renderModal(); }));
+          modalRoot.querySelectorAll("[data-fb]").forEach(b => b.addEventListener("click", () => { cfg.feedbackStyle = b.getAttribute("data-fb"); renderModal(); }));
+          modalRoot.querySelectorAll("[data-dom]").forEach(b => b.addEventListener("click", () => { cfg.domainFilter = b.getAttribute("data-dom"); cfg.countChoice = "all"; cfg._manualMinutes = false; renderModal(); }));
+          modalRoot.querySelectorAll("[data-status]").forEach(b => b.addEventListener("click", () => {
+            cfg.statusFilter = b.getAttribute("data-status"); cfg._manualMinutes = false;
+            const n = getFilteredPool().length;
+            if (!isNaN(Number(cfg.countChoice)) && Number(cfg.countChoice) > n) cfg.countChoice = "all";
+            renderModal();
+          }));
+          modalRoot.querySelectorAll("[data-count]").forEach(b => b.addEventListener("click", () => { if (b.disabled) return; cfg.countChoice = b.getAttribute("data-count"); cfg._manualMinutes = false; renderModal(); }));
+          modalRoot.querySelectorAll("[data-timer]").forEach(b => b.addEventListener("click", () => { cfg.timerType = b.getAttribute("data-timer"); cfg._manualMinutes = false; renderModal(); }));
+
+          const rf = document.getElementById("cfgRangeFrom"), rt = document.getElementById("cfgRangeTo");
+          if (rf) rf.addEventListener("input", () => { cfg.rangeFrom = Number(rf.value); });
+          if (rt) rt.addEventListener("input", () => { cfg.rangeTo = Number(rt.value); });
+          const cd = document.getElementById("cfgCountdownMin");
+          if (cd) cd.addEventListener("input", () => { cfg.countdownMinutes = Number(cd.value); cfg._manualMinutes = true; });
+          const sug = document.getElementById("cfgUseSuggested");
+          if (sug) sug.addEventListener("click", () => { cfg._manualMinutes = false; renderModal(); });
+          document.getElementById("cfgShuffleQ").addEventListener("change", (e) => { cfg.shuffleQuestions = e.target.checked; });
+          document.getElementById("cfgShuffleOpt").addEventListener("change", (e) => { cfg.shuffleOptions = e.target.checked; });
+
+          document.getElementById("cfgStartBtn").addEventListener("click", () => {
+            const errEl = document.getElementById("cfgError");
+            const poolNow = getFilteredPool();
+            if (poolNow.length === 0) { errEl.textContent = "No hay preguntas que coincidan."; return; }
+            let selected = [];
+            if (cfg.countChoice === "all") selected = poolNow.slice();
+            else if (cfg.countChoice === "range") {
+              const f = Math.floor(Number(cfg.rangeFrom)), t = Math.floor(Number(cfg.rangeTo));
+              if (!f || !t || f < 1 || t > poolNow.length || f > t) { errEl.textContent = "Rango inválido (1 – " + poolNow.length + ")."; return; }
+              selected = poolNow.slice(f - 1, t);
+            } else {
+              const n = Math.min(poolNow.length, Math.max(1, Number(cfg.countChoice) || poolNow.length));
+              selected = cfg.shuffleQuestions ? shuffle(poolNow).slice(0, n) : poolNow.slice(0, n);
+            }
+            if (cfg.shuffleQuestions) selected = shuffle(selected);
+            const countdownTotal = (isExamStyle && cfg.timerType === "countdown") ? Math.max(60, Math.floor(Math.max(1, Number(cfg.countdownMinutes) || 1) * 60)) : 0;
+            const labelParts = [opts.labelOverride || bank.name];
+            if (allowFilters && cfg.domainFilter !== "all" && !opts.labelOverride) labelParts.push(cfg.domainFilter);
+            closeModal();
+            startSession({ bankId: bank.id, bankName: labelParts.join(" · "), mode: cfg.mode, feedbackStyle: isExamStyle ? "exam" : "study", questions: selected, shuffleOptions: cfg.shuffleOptions, timerType: countdownTotal > 0 ? "countdown" : "stopwatch", countdownTotal });
+          });
+        }
+        renderModal();
+      }
+
+      // ---------- Session Lifecycle ----------
+      function startSession(opts) {
+        activeSession = {
+          id: uid("sess"),
+          startedAt: new Date().toISOString(),
+          bankId: opts.bankId,
+          bankName: opts.bankName,
+          mode: opts.mode,
+          feedbackStyle: opts.feedbackStyle,
+          currentIndex: 0,
+          elapsedSeconds: 0,
+          timerType: opts.timerType || "stopwatch",
+          countdownTotal: opts.countdownTotal || 0,
+          paused: false,
+          items: opts.questions.map(q => ({
+            questionId: q.id,
+            selectedKeys: [],
+            struckKeys: [],
+            isDontKnow: false,
+            flagged: false,
+            showHint: false,
+            checked: false,
+            outcome: null,
+            optionOrder: opts.shuffleOptions ? shuffle(q.options.map(o => o.key)) : q.options.map(o => o.key)
+          }))
+        };
+        inlineHintMsg = "";
+        currentView = "quiz";
+        persistInProgress();
+        render();
+        startTimer();
+      }
+
+      function resumeSavedSession() {
+        const saved = state.inProgress;
+        if (!saved || !Array.isArray(saved.items) || saved.items.length === 0) { state.inProgress = null; saveState(); render(); return; }
+        const valid = saved.items.filter(it => questionById.has(it.questionId)).map(it => {
+          if (!Array.isArray(it.struckKeys)) it.struckKeys = [];
+          if (typeof it.showHint !== "boolean") it.showHint = false;
+          return it;
+        });
+        if (valid.length === 0) { state.inProgress = null; saveState(); showToast("La tanda guardada ya no coincide con el banco.", "error"); render(); return; }
+        saved.items = valid;
+        saved.currentIndex = Math.min(saved.currentIndex || 0, valid.length - 1);
+        saved.paused = false;
+        activeSession = saved;
+        inlineHintMsg = "";
+        currentView = "quiz";
+        render();
+        startTimer();
+      }
+
+      function finishSession() {
+        if (!activeSession) return;
+        stopTimer();
+        let correct = 0, wrong = 0, dontknow = 0, unanswered = 0;
+        const resultItems = activeSession.items.map(it => {
+          const q = questionById.get(it.questionId);
+          const outcome = q ? evaluateOutcome(q, it.selectedKeys, it.isDontKnow) : "unanswered";
+          if (outcome === "correct") correct++;
+          else if (outcome === "wrong") wrong++;
+          else if (outcome === "dontknow") dontknow++;
+          else unanswered++;
+          return { questionId: it.questionId, selectedKeys: it.selectedKeys.slice(), isDontKnow: !!it.isDontKnow, outcome, flagged: !!it.flagged, optionOrder: Array.isArray(it.optionOrder) ? it.optionOrder.slice() : [] };
+        });
+        const total = resultItems.length;
+        const attempt = {
+          id: uid("att"), timestamp: new Date().toISOString(),
+          bankId: activeSession.bankId, bankName: activeSession.bankName,
+          mode: activeSession.mode, feedbackStyle: activeSession.feedbackStyle,
+          total, correct, wrong, dontknow, unanswered,
+          scorePct: total > 0 ? Math.round((correct / total) * 100) : 0,
+          elapsedSeconds: activeSession.elapsedSeconds,
+          items: resultItems
+        };
+        recordAttemptInState(attempt);
+        activeSession = null;
+        viewingAttempt = attempt;
+        viewingAttemptIsHistorical = false;
+        reviewFilter = "all";
+        currentView = "results";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        render();
+      }
+
+      function promptFinishSession() {
+        if (!activeSession) return;
+        const idx = activeSession.items.findIndex(it => !it.isDontKnow && (!it.selectedKeys || it.selectedKeys.length === 0));
+        const count = activeSession.items.filter(it => !it.isDontKnow && (!it.selectedKeys || it.selectedKeys.length === 0)).length;
+        if (count > 0) {
+          openConfirmModal({
+            title: "Hay preguntas sin responder",
+            subtitle: count + " pendiente" + (count === 1 ? "" : "s"),
+            message: "Tienes " + count + " pregunta" + (count === 1 ? "" : "s") + " sin respuesta ni marcadas como «No lo sé». ¿Deseas finalizar igualmente?",
+            confirmLabel: "Finalizar tanda",
+            secondaryLabel: "Ir a sin responder",
+            cancelLabel: "Seguir en el test",
+            onSecondary: () => { if (idx >= 0) { activeSession.currentIndex = idx; inlineHintMsg = ""; render(); } },
+            onConfirm: finishSession
+          });
+        } else {
+          openConfirmModal({
+            title: "Finalizar tanda",
+            message: "Has respondido o marcado «No lo sé» en las " + activeSession.items.length + " preguntas. ¿Ver resultados?",
+            confirmLabel: "Ver resultados",
+            cancelLabel: "Seguir revisando",
+            onConfirm: finishSession
+          });
+        }
+      }
+
+      function promptExitQuiz(afterExit) {
+        if (!activeSession) { if (afterExit) afterExit(); else goHome(); return; }
+        openConfirmModal({
+          title: "Salir de la tanda",
+          message: "Puedes guardar tu progreso para retomarlo desde el inicio o descartar esta tanda.",
+          confirmLabel: "Guardar y salir",
+          secondaryLabel: "Descartar tanda",
+          cancelLabel: "Seguir en el test",
+          onConfirm: () => { stopTimer(); activeSession.paused = true; persistInProgress(); activeSession = null; if (afterExit) afterExit(); else goHome(); showToast("Progreso guardado.", "info"); },
+          onSecondary: () => { stopTimer(); activeSession = null; state.inProgress = null; saveState(); if (afterExit) afterExit(); else goHome(); showToast("Tanda descartada.", "info"); }
+        });
+      }
+
+      function goHome() { stopTimer(); currentView = "dashboard"; viewingAttempt = null; window.scrollTo({ top: 0, behavior: "smooth" }); render(); }
+      function goExplorer() { stopTimer(); currentView = "explorer"; viewingAttempt = null; window.scrollTo({ top: 0, behavior: "smooth" }); render(); }
+
+      // ---------- Quiz Actions ----------
+      function toggleNormalOption(key) {
+        if (!activeSession || activeSession.paused) return;
+        const item = activeSession.items[activeSession.currentIndex];
+        const q = questionById.get(item.questionId);
+        if (!q || (activeSession.feedbackStyle === "study" && item.checked)) return;
+        inlineHintMsg = "";
+        item.isDontKnow = false;
+        if (!Array.isArray(item.struckKeys)) item.struckKeys = [];
+        const sIdx = item.struckKeys.indexOf(key);
+        if (sIdx >= 0) item.struckKeys.splice(sIdx, 1);
+
+        if (q.selectCount === 1) item.selectedKeys = [key];
+        else {
+          const i = item.selectedKeys.indexOf(key);
+          if (i >= 0) item.selectedKeys.splice(i, 1);
+          else if (item.selectedKeys.length >= q.selectCount) inlineHintMsg = "Límite alcanzado: " + q.selectCount + " respuestas. Desmarca una para cambiar.";
+          else item.selectedKeys.push(key);
+        }
+        persistInProgress();
+        renderQuiz();
+      }
+
+      function toggleStrikeOption(key) {
+        if (!activeSession || activeSession.paused) return;
+        const item = activeSession.items[activeSession.currentIndex];
+        if (activeSession.feedbackStyle === "study" && item.checked) return;
+        if (!Array.isArray(item.struckKeys)) item.struckKeys = [];
+        const i = item.struckKeys.indexOf(key);
+        if (i >= 0) item.struckKeys.splice(i, 1);
+        else {
+          item.struckKeys.push(key);
+          const sel = item.selectedKeys.indexOf(key);
+          if (sel >= 0) item.selectedKeys.splice(sel, 1);
+        }
+        persistInProgress();
+        renderQuiz();
+      }
+
+      function toggleDontKnow() {
+        if (!activeSession || activeSession.paused) return;
+        const item = activeSession.items[activeSession.currentIndex];
+        if (activeSession.feedbackStyle === "study" && item.checked) return;
+        inlineHintMsg = "";
+        if (item.isDontKnow) item.isDontKnow = false;
+        else { item.isDontKnow = true; item.selectedKeys = []; }
+        persistInProgress();
+        renderQuiz();
+      }
+
+      function toggleHintCurrent() {
+        if (!activeSession || activeSession.paused || activeSession.feedbackStyle !== "study") return;
+        const item = activeSession.items[activeSession.currentIndex];
+        const q = questionById.get(item.questionId);
+        if (!q || !q.hint) return;
+        item.showHint = !item.showHint;
+        persistInProgress();
+        renderQuiz();
+      }
+
+      function checkCurrentQuestion() {
+        if (!activeSession || activeSession.paused || activeSession.feedbackStyle !== "study") return;
+        const item = activeSession.items[activeSession.currentIndex];
+        const q = questionById.get(item.questionId);
+        if (!q || item.checked) return;
+        if (!item.isDontKnow && item.selectedKeys.length === 0) { inlineHintMsg = "Selecciona una opción o marca «No lo sé» antes de comprobar."; renderQuiz(); return; }
+        if (!item.isDontKnow && q.selectCount > 1 && item.selectedKeys.length < q.selectCount) { inlineHintMsg = "Selecciona " + q.selectCount + " respuestas (llevas " + item.selectedKeys.length + ") o marca «No lo sé»."; renderQuiz(); return; }
+        inlineHintMsg = "";
+        item.checked = true;
+        item.outcome = evaluateOutcome(q, item.selectedKeys, item.isDontKnow);
+        persistInProgress();
+        renderQuiz();
+      }
+
+      function toggleFlagCurrent() {
+        if (!activeSession) return;
+        const item = activeSession.items[activeSession.currentIndex];
+        item.flagged = !item.flagged;
+        persistInProgress();
+        renderQuiz();
+      }
+
+      function navigateQuestion(idx) {
+        if (!activeSession || idx < 0 || idx >= activeSession.items.length) return;
+        activeSession.currentIndex = idx;
+        inlineHintMsg = "";
+        persistInProgress();
+        renderQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      // ---------- Render Dispatcher ----------
+      function updateHeader() {
+        navTabHome.classList.toggle("active", currentView !== "explorer");
+        navTabExplorer.classList.toggle("active", currentView === "explorer");
+        updateStreakPill();
+      }
+
+      function render() {
+        updateHeader();
+        if (dataError) {
+          appMain.innerHTML = '<section class="surface error-screen"><div style="color:var(--danger-text);display:inline-flex;">' + ICONS.alert + '</div><h2>Error al cargar los datos</h2><p>' + escapeHtml(dataError) + '</p></section>';
+          return;
+        }
+        if (currentView === "quiz" && activeSession) renderQuiz();
+        else if (currentView === "results" && viewingAttempt) renderResults();
+        else if (currentView === "explorer") renderExplorer();
+        else { currentView = "dashboard"; updateHeader(); renderDashboard(); }
+      }
+
+      // ---------- Render Dashboard ----------
+      function renderDashboard() {
+        const banks = getAllBanksWithCombined();
+        const descHistory = getSortedHistoryDesc();
+        const totalAttempts = descHistory.length;
+        const globalAvg = totalAttempts > 0 ? Math.round(descHistory.reduce((s, h) => s + (Number(h.scorePct) || 0), 0) / totalAttempts) : null;
+
+        let globalCorrect = 0, globalWrong = 0, globalDontKnow = 0;
+        for (const q of allQuestions) {
+          const st = state.questionStatus[q.id];
+          if (!st) continue;
+          if (st.status === "correct") globalCorrect++;
+          else if (st.status === "wrong") globalWrong++;
+          else if (st.status === "dontknow") globalDontKnow++;
+        }
+        const globalPending = globalWrong + globalDontKnow;
+        const globalUnseen = allQuestions.length - globalCorrect - globalPending;
+        const masteryPct = allQuestions.length > 0 ? Math.round((globalCorrect / allQuestions.length) * 100) : 0;
+
+        const domainStats = getDomainStats();
+        const weakestDomain = pickWeakestDomain(domainStats);
+        const advice = buildMentorAdvice({ totalAttempts, wrong: globalWrong, dontknow: globalDontKnow, pending: globalPending, unseen: globalUnseen }, domainStats, weakestDomain);
+
+        const miniR = 17, miniC = 2 * Math.PI * miniR;
+        const miniOff = miniC - (masteryPct / 100) * miniC;
+
+        const savedHtml = state.inProgress && Array.isArray(state.inProgress.items) && state.inProgress.items.length > 0
+          ? '<section class="surface resume-bar">' +
+              '<div class="resume-info">' +
+                '<span style="color:var(--accent);display:flex;">' + ICONS.play + '</span>' +
+                '<div>' +
+                  '<div class="resume-info-title">Tanda en progreso</div>' +
+                  '<div class="resume-info-sub">' + escapeHtml(state.inProgress.bankName) + ' · ' + modeLabel(state.inProgress.mode) + ' · Pregunta ' + ((state.inProgress.currentIndex || 0) + 1) + '/' + state.inProgress.items.length + ' · ' + formatDuration(state.inProgress.elapsedSeconds) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="resume-actions">' +
+                '<button type="button" class="btn btn-sm btn-ghost" id="btnDiscardSaved">Descartar</button>' +
+                '<button type="button" class="btn btn-sm btn-accent" id="btnResumeSaved">' + ICONS.play + ' Continuar</button>' +
+              '</div>' +
+            '</section>'
+          : '';
+
+        const domainsHtml = hasDomainData
+          ? '<section class="section">' +
+              '<div class="section-head">' +
+                '<div><h2 class="section-title">Dominios del examen</h2><p class="section-sub">Peso oficial SAA-C03. Selecciona un dominio para practicar de forma dirigida.</p></div>' +
+                (weakestDomain && weakestDomain.total > 0 ? '<button type="button" class="btn btn-sm btn-outline" id="btnReinforceWeakest">Reforzar ' + weakestDomain.code + '</button>' : '') +
+              '</div>' +
+              '<div class="domains-grid">' +
+                domainStats.map(d => {
+                  const isWeak = weakestDomain && weakestDomain.code === d.code && d.pending > 0;
+                  return (
+                    '<button type="button" class="domain-card ' + (isWeak ? "is-weakest" : "") + '" data-start-domain="' + d.code + '"' + (d.total === 0 ? " disabled" : "") + '>' +
+                      '<div class="domain-top"><span class="domain-code">' + d.code + '</span><span class="domain-weight">' + d.weight + '%</span></div>' +
+                      '<div class="domain-name">' + escapeHtml(d.esName) + '</div>' +
+                      '<div class="bar-track"><div class="bar-fill accent" style="width:' + d.masteryPct + '%"></div></div>' +
+                      '<div class="domain-foot"><span>' + d.correct + '/' + d.total + ' dominadas</span>' + (d.pending > 0 ? '<span style="color:var(--danger-text);font-weight:600;">' + d.pending + ' pend.</span>' : '<span>' + d.masteryPct + '%</span>') + '</div>' +
+                    '</button>'
+                  );
+                }).join("") +
+              '</div>' +
+            '</section>'
+          : '';
+
+        const banksHtml = banks.map(bank => {
+          const st = getBankStats(bank);
+          const pctC = st.total ? (st.correct / st.total) * 100 : 0;
+          const pctW = st.total ? (st.wrong / st.total) * 100 : 0;
+          const pctD = st.total ? (st.dontknow / st.total) * 100 : 0;
+          const bPct = st.total ? Math.round((st.correct / st.total) * 100) : 0;
+
+          return (
+            '<article class="surface bank-card ' + (bank.isCombined ? "combined" : "") + '">' +
+              '<div class="bank-head">' +
+                '<div><h3 class="bank-title">' + escapeHtml(bank.name) + '</h3><p class="bank-desc">' + escapeHtml(bank.description) + '</p></div>' +
+                '<span class="badge">' + st.total + '</span>' +
+              '</div>' +
+              '<div>' +
+                '<div class="bank-progress-meta"><span>Dominio</span><strong>' + bPct + '% (' + st.correct + '/' + st.total + ')</strong></div>' +
+                '<div class="bar-track">' +
+                  '<div class="bar-fill correct" style="width:' + pctC.toFixed(1) + '%"></div>' +
+                  '<div class="bar-fill wrong" style="width:' + pctW.toFixed(1) + '%"></div>' +
+                  '<div class="bar-fill dontknow" style="width:' + pctD.toFixed(1) + '%"></div>' +
+                '</div>' +
+                '<div class="bank-legend"><span class="dot correct">' + st.correct + ' acert.</span><span class="dot wrong">' + st.wrong + ' fall.</span><span class="dot dontknow">' + st.dontknow + ' no lo sé</span></div>' +
+              '</div>' +
+              '<div class="bank-stats-row">' +
+                '<div class="bank-stat"><strong>' + (st.lastScore != null ? st.lastScore + "%" : "—") + '</strong><span>Último</span></div>' +
+                '<div class="bank-stat"><strong>' + (st.bestScore != null ? st.bestScore + "%" : "—") + '</strong><span>Mejor</span></div>' +
+                '<div class="bank-stat"><strong>' + st.attemptsCount + '</strong><span>Intentos</span></div>' +
+              '</div>' +
+              '<div class="bank-actions">' +
+                '<button type="button" class="btn ' + (bank.isCombined ? "btn-accent" : "btn-outline") + '" data-start-bank="' + escapeHtml(bank.id) + '">' + ICONS.play + ' Configurar tanda</button>' +
+                '<button type="button" class="btn btn-sm btn-ghost" data-review-bank="' + escapeHtml(bank.id) + '"' + (st.pending === 0 ? " disabled" : "") + '>' + ICONS.refresh + ' Repasar pendientes (' + st.pending + ')</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+
+        const historyHtml = descHistory.length === 0
+          ? '<div class="empty-state"><strong>Sin tandas registradas</strong><p>Inicia una práctica arriba para guardar tu historial automáticamente en este navegador.</p></div>'
+          : '<div class="table-wrap"><table class="data-table"><thead><tr>' +
+              '<th>Fecha</th><th>Test</th><th class="center">Modo</th><th class="center">Nota</th>' +
+              '<th class="center">Acert.</th><th class="center">Fall.</th><th class="center">No lo sé</th>' +
+              '<th class="center">Tiempo</th><th class="right">Acciones</th>' +
+            '</tr></thead><tbody>' +
+            descHistory.map(h => {
+              const pass = h.scorePct >= PASS_THRESHOLD;
+              return '<tr>' +
+                '<td style="white-space:nowrap;color:var(--text-secondary);">' + escapeHtml(formatDateTime(h.timestamp)) + '</td>' +
+                '<td style="font-weight:550;">' + escapeHtml(h.bankName) + ' <span style="color:var(--text-subtle);font-weight:400;">(' + h.total + ')</span></td>' +
+                '<td class="center"><span class="badge">' + modeLabel(h.mode) + '</span></td>' +
+                '<td class="center"><span class="badge ' + (pass ? "badge-success" : "badge-danger") + '">' + h.scorePct + '%</span></td>' +
+                '<td class="center" style="color:var(--success-text);font-weight:600;">' + h.correct + '</td>' +
+                '<td class="center" style="color:var(--danger-text);font-weight:600;">' + h.wrong + '</td>' +
+                '<td class="center" style="color:var(--dontknow-text);font-weight:600;">' + h.dontknow + '</td>' +
+                '<td class="center" style="font-family:var(--font-mono);color:var(--text-muted);font-size:0.79rem;">' + formatDuration(h.elapsedSeconds) + '</td>' +
+                '<td class="right"><div class="row-actions">' +
+                  '<button type="button" class="btn btn-xs btn-outline" data-view-attempt="' + escapeHtml(h.id) + '">' + ICONS.eye + ' Revisar</button>' +
+                  '<button type="button" class="btn btn-icon btn-danger-ghost" style="width:28px;height:28px;" data-delete-attempt="' + escapeHtml(h.id) + '" title="Eliminar" aria-label="Eliminar tanda">' + ICONS.trash + '</button>' +
+                '</div></td>' +
+              '</tr>';
+            }).join("") +
+            '</tbody></table></div>';
+
+        appMain.innerHTML =
+          savedHtml +
+          '<section class="page-head">' +
+            '<div>' +
+              '<h1 class="page-title">Panel de estudio</h1>' +
+              '<p class="page-desc">Preparación offline para AWS Certified Solutions Architect – Associate. Umbral de aprobado: <strong class="tabular">' + PASS_THRESHOLD + '%</strong> (720/1000).</p>' +
+            '</div>' +
+            '<div class="mastery-inline">' +
+              '<div class="mini-ring">' +
+                '<svg viewBox="0 0 44 44" aria-hidden="true">' +
+                  '<circle cx="22" cy="22" r="' + miniR + '" fill="none" stroke="var(--surface-3)" stroke-width="4.5"></circle>' +
+                  '<circle cx="22" cy="22" r="' + miniR + '" fill="none" stroke="var(--accent)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="' + miniC.toFixed(1) + '" stroke-dashoffset="' + miniOff.toFixed(1) + '"></circle>' +
+                '</svg>' +
+                '<span class="mini-ring-val">' + masteryPct + '%</span>' +
+              '</div>' +
+              '<div><strong>' + globalCorrect + ' / ' + allQuestions.length + ' dominadas</strong><span>' + globalUnseen + ' sin ver · ' + globalPending + ' pendientes</span></div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section class="surface kpi-strip" aria-label="Métricas globales">' +
+            '<div class="kpi-cell"><span class="kpi-label">Tandas realizadas</span><span class="kpi-value">' + totalAttempts + '</span><span class="kpi-meta">Guardadas localmente</span></div>' +
+            '<div class="kpi-cell"><span class="kpi-label">Media global</span><span class="kpi-value ' + (globalAvg == null ? "" : (globalAvg >= PASS_THRESHOLD ? "val-success" : "val-accent")) + '">' + (globalAvg != null ? globalAvg + "%" : "—%") + '</span><span class="kpi-meta">Objetivo: ' + PASS_THRESHOLD + '%</span></div>' +
+            '<div class="kpi-cell"><span class="kpi-label">Falladas pendientes</span><span class="kpi-value val-danger">' + globalWrong + '</span><span class="kpi-meta">Para reforzar teoría</span></div>' +
+            '<div class="kpi-cell"><span class="kpi-label">Marcadas «No lo sé»</span><span class="kpi-value val-dontknow">' + globalDontKnow + '</span><span class="kpi-meta">Cola separada</span></div>' +
+          '</section>' +
+
+          '<section class="overview-grid">' +
+            '<article class="surface mentor-callout">' +
+              '<div>' +
+                '<div class="mentor-eyebrow">' +
+                  '<span class="mentor-eyebrow-label">' + ICONS.grad + ' Recomendación</span>' +
+                  '<span class="badge">' + escapeHtml(advice.tag) + '</span>' +
+                '</div>' +
+                '<h2 class="mentor-title">' + escapeHtml(advice.title) + '</h2>' +
+                '<p class="mentor-body">' + escapeHtml(advice.text) + '</p>' +
+              '</div>' +
+              '<div class="mentor-actions">' +
+                '<button type="button" class="btn btn-accent" id="btnMentorCta">' + ICONS.play + ' ' + escapeHtml(advice.ctaLabel) + '</button>' +
+                '<button type="button" class="btn btn-outline" id="btnGlobalReview"' + (globalPending === 0 ? " disabled" : "") + '>' + ICONS.refresh + ' Repasar pendientes (' + globalPending + ')</button>' +
+              '</div>' +
+            '</article>' +
+            '<article class="surface chart-panel">' +
+              '<div class="chart-head"><h3>Evolución de resultados</h3><span class="badge badge-neutral">Últimas ' + Math.min(12, descHistory.length) + '</span></div>' +
+              '<div class="chart-wrap">' + renderEvolutionChartHtml() + '</div>' +
+            '</article>' +
+          '</section>' +
+
+          domainsHtml +
+
+          '<section class="section">' +
+            '<div class="section-head"><div><h2 class="section-title">Bancos de preguntas</h2><p class="section-sub">' + allQuestions.length + ' preguntas disponibles en total.</p></div></div>' +
+            '<div class="banks-grid">' + banksHtml + '</div>' +
+          '</section>' +
+
+          '<section class="section">' +
+            '<div class="section-head">' +
+              '<div><h2 class="section-title">Historial de tandas</h2><p class="section-sub">Revisa intentos anteriores o exporta tus datos.</p></div>' +
+              '<div class="toolbar">' +
+                '<button type="button" class="btn btn-sm btn-outline" id="btnCopyAllMd"' + (descHistory.length === 0 ? " disabled" : "") + '>' + ICONS.copy + ' Resumen MD</button>' +
+                '<button type="button" class="btn btn-sm btn-outline" id="btnExportJson">' + ICONS.download + ' Exportar JSON</button>' +
+                '<button type="button" class="btn btn-sm btn-outline" id="btnImportJson">' + ICONS.upload + ' Importar JSON</button>' +
+                '<button type="button" class="btn btn-sm btn-danger-ghost" id="btnClearHistory"' + (descHistory.length === 0 && globalPending === 0 ? " disabled" : "") + '>' + ICONS.trash + ' Borrar</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="surface" style="overflow:hidden;">' + historyHtml + '</div>' +
+          '</section>';
+
+        const btnResume = document.getElementById("btnResumeSaved");
+        if (btnResume) btnResume.addEventListener("click", resumeSavedSession);
+        const btnDiscard = document.getElementById("btnDiscardSaved");
+        if (btnDiscard) btnDiscard.addEventListener("click", () => {
+          openConfirmModal({ title: "Descartar tanda guardada", message: "Se perderá el progreso de esta tanda. Tu historial y apuntes no cambian.", confirmLabel: "Descartar", confirmClass: "btn-danger", onConfirm: () => { state.inProgress = null; saveState(); renderDashboard(); showToast("Tanda descartada.", "info"); } });
+        });
+
+        document.getElementById("btnMentorCta").addEventListener("click", advice.action);
+        document.getElementById("btnGlobalReview").addEventListener("click", () => openConfigurator("all", { reviewMode: true, labelOverride: "Repaso global (pendientes)" }));
+        const btnWeak = document.getElementById("btnReinforceWeakest");
+        if (btnWeak && weakestDomain) {
+          btnWeak.addEventListener("click", () => openConfigurator("all", { domainFilter: weakestDomain.code, mode: "study", countChoice: weakestDomain.total >= 10 ? "10" : "all", labelOverride: "Refuerzo " + weakestDomain.code + " – " + weakestDomain.esName }));
+        }
+        appMain.querySelectorAll("[data-start-domain]").forEach(b => b.addEventListener("click", () => {
+          const c = b.getAttribute("data-start-domain");
+          openConfigurator("all", { domainFilter: c, mode: "study", countChoice: "all", labelOverride: c + " – " + (DOMAINS[c] ? DOMAINS[c].esName : c) });
+        }));
+        appMain.querySelectorAll("[data-start-bank]").forEach(b => b.addEventListener("click", () => openConfigurator(b.getAttribute("data-start-bank"))));
+        appMain.querySelectorAll("[data-review-bank]").forEach(b => b.addEventListener("click", () => {
+          const bid = b.getAttribute("data-review-bank");
+          const bk = getBank(bid);
+          openConfigurator(bid, { reviewMode: true, labelOverride: "Repaso – " + (bk ? bk.shortName : bid) });
+        }));
+        appMain.querySelectorAll("[data-view-attempt]").forEach(b => b.addEventListener("click", () => {
+          const att = state.history.find(h => h.id === b.getAttribute("data-view-attempt"));
+          if (!att) return;
+          viewingAttempt = att; viewingAttemptIsHistorical = true; reviewFilter = "all"; currentView = "results"; window.scrollTo({ top: 0, behavior: "smooth" }); render();
+        }));
+        appMain.querySelectorAll("[data-delete-attempt]").forEach(b => b.addEventListener("click", () => {
+          const id = b.getAttribute("data-delete-attempt");
+          const att = state.history.find(h => h.id === id);
+          if (!att) return;
+          openConfirmModal({ title: "Eliminar tanda", subtitle: att.bankName + " · " + formatDateTime(att.timestamp), message: "Se eliminará esta tanda y se recalcularán las preguntas pendientes.", confirmLabel: "Eliminar", confirmClass: "btn-danger", onConfirm: () => { state.history = state.history.filter(h => h.id !== id); rebuildQuestionStatusFromHistory(); saveState(); renderDashboard(); updateStreakPill(); showToast("Tanda eliminada.", "info"); } });
+        }));
+        document.getElementById("btnCopyAllMd").addEventListener("click", () => copyToClipboard(buildAllHistoryMarkdown(), "Resumen Markdown copiado."));
+        document.getElementById("btnExportJson").addEventListener("click", exportHistoryJson);
+        document.getElementById("btnImportJson").addEventListener("click", () => importFileInput.click());
+        document.getElementById("btnClearHistory").addEventListener("click", () => {
+          openConfirmModal({ title: "Borrar historial", message: "Se eliminarán todas tus tandas y estados de pregunta. Tus apuntes personales se conservarán.", confirmLabel: "Borrar historial", confirmClass: "btn-danger", onConfirm: () => { state.history = []; state.questionStatus = {}; state.studyDays = []; state.inProgress = null; saveState(); renderDashboard(); updateStreakPill(); showToast("Historial borrado.", "info"); } });
+        });
+      }
+
+      // ---------- Render Explorer ----------
+      function getExplorerFiltered() {
+        const qStr = expState.query.trim().toLowerCase();
+        return allQuestions.filter(q => {
+          if (expState.bankId !== "all" && q.bankId !== expState.bankId) return false;
+          if (expState.domain !== "all" && q.domain !== expState.domain) return false;
+          if (expState.status !== "all") {
+            const st = state.questionStatus[q.id];
+            if (expState.status === "correct" && (!st || st.status !== "correct")) return false;
+            if (expState.status === "wrong" && (!st || st.status !== "wrong")) return false;
+            if (expState.status === "dontknow" && (!st || st.status !== "dontknow")) return false;
+            if (expState.status === "unseen" && st) return false;
+            if (expState.status === "withnotes" && !(state.notes[q.id] && state.notes[q.id].trim().length > 0)) return false;
+          }
+          if (qStr) {
+            const hay = [q.id, q.title, q.prompt, q.promptAfter || "", q.codeBlock || "", q.explanation || "", q.hint || "", (q.services || []).join(" "), q.domain || "", q.options.map(o => o.text).join(" ")].join(" ").toLowerCase();
+            if (!hay.includes(qStr)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderExplorerListHtml(list) {
+        if (list.length === 0) return '<div class="surface empty-state"><strong>Sin coincidencias</strong><p>Ajusta el texto de búsqueda o los filtros.</p></div>';
+        return '<div class="explorer-list">' + list.map(q => {
+          const st = state.questionStatus[q.id];
+          const statusBadge = !st ? '<span class="badge badge-neutral">Sin ver</span>'
+            : st.status === "correct" ? '<span class="badge badge-success">Dominada</span>'
+            : st.status === "wrong" ? '<span class="badge badge-danger">Fallada</span>'
+            : '<span class="badge badge-dontknow">No lo sé</span>';
+          const hasNote = !!(state.notes[q.id] && state.notes[q.id].trim().length > 0);
+          const isExp = expState.expandedIds.has(q.id);
+          const isRev = expState.revealedIds.has(q.id);
+          const preview = q.prompt.length > 200 && !isExp ? q.prompt.slice(0, 200).trim() + "..." : q.prompt;
+
+          let bodyHtml = "";
+          if (isExp) {
+            const optsHtml = q.options.map(opt => {
+              const isCorr = isRev && q.correctKeys.includes(opt.key);
+              return '<div class="review-opt ' + (isCorr ? "is-correct" : "") + '"><span class="review-opt-key">' + escapeHtml(opt.key) + '</span><span class="review-opt-text">' + escapeHtml(opt.text) + '</span>' + (isCorr ? '<span class="review-opt-tags"><span class="badge badge-success">Correcta</span></span>' : '') + '</div>';
+            }).join("");
+            bodyHtml =
+              '<div class="exp-body">' +
+                renderQuestionStemHtml(q, true, "") +
+                (q.selectCount > 1 ? '<div class="select-hint">Selecciona ' + q.selectCount + ' respuestas</div>' : '') +
+                '<div class="review-options">' + optsHtml + '</div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">' +
+                  '<button type="button" class="btn btn-sm ' + (isRev ? "btn-outline" : "btn-accent") + '" data-exp-reveal="' + escapeHtml(q.id) + '">' + (isRev ? "Ocultar respuesta" : "Ver respuesta y explicación") + '</button>' +
+                '</div>' +
+                (isRev ? renderExplanationBoxHtml(q, "outcome-correct", "Explicación del profe") : '') +
+                renderNotesEditorHtml(q.id, hasNote) +
+              '</div>';
+          }
+
+          return (
+            '<article class="surface exp-card">' +
+              '<div class="exp-head">' +
+                '<div class="badges-row">' +
+                  '<span class="badge">' + escapeHtml(q.bankShortName) + ' #' + q.number + '</span>' +
+                  (q.domain ? renderDomainBadge(q.domain) : '') +
+                  (q.selectCount > 1 ? '<span class="badge badge-neutral">Selecciona ' + q.selectCount + '</span>' : '') +
+                  (q.codeBlock ? '<span class="badge badge-neutral">JSON</span>' : '') +
+                  (hasNote ? '<span class="badge badge-accent">' + ICONS.note + ' Nota</span>' : '') +
+                '</div>' +
+                statusBadge +
+              '</div>' +
+              (!isExp ? '<div class="exp-preview">' + escapeHtml(preview) + '</div>' : '') +
+              '<div class="exp-foot">' +
+                renderServiceChips(q.services) +
+                '<button type="button" class="btn btn-xs btn-outline" data-exp-toggle="' + escapeHtml(q.id) + '">' + (isExp ? "Contraer" : "Expandir") + '</button>' +
+              '</div>' +
+              bodyHtml +
+            '</article>'
+          );
+        }).join("") + '</div>';
+      }
+
+      function renderExplorer() {
+        const filtered = getExplorerFiltered();
+        appMain.innerHTML =
+          '<section class="page-head">' +
+            '<div><h1 class="page-title">Explorar banco</h1><p class="page-desc">Busca por texto, servicio AWS o ID. Revisa explicaciones y gestiona tus apuntes personales.</p></div>' +
+          '</section>' +
+          '<section class="surface explorer-filters">' +
+            '<div class="search-wrap">' + ICONS.search + '<input type="search" class="search-input" id="expSearchInput" placeholder="Buscar por servicio (SQS, KMS, ALB...), texto o ID..." value="' + escapeHtml(expState.query) + '"></div>' +
+            '<select class="select-input" id="expBankSelect" aria-label="Test"><option value="all"' + (expState.bankId === "all" ? " selected" : "") + '>Todos los tests</option>' + rawBanks.map(b => '<option value="' + escapeHtml(b.id) + '"' + (expState.bankId === b.id ? " selected" : "") + '>' + escapeHtml(b.shortName) + ' (' + b.questions.length + ')</option>').join("") + '</select>' +
+            (hasDomainData ? '<select class="select-input" id="expDomainSelect" aria-label="Dominio"><option value="all"' + (expState.domain === "all" ? " selected" : "") + '>Todos los dominios</option>' + DOMAIN_KEYS.map(c => '<option value="' + c + '"' + (expState.domain === c ? " selected" : "") + '>' + c + ' – ' + DOMAINS[c].esName + '</option>').join("") + '</select>' : '') +
+            '<select class="select-input" id="expStatusSelect" aria-label="Estado">' + [["all", "Todos los estados"], ["correct", "Dominada"], ["wrong", "Fallada"], ["dontknow", "No lo sé"], ["unseen", "Sin ver"], ["withnotes", "Con apuntes"]].map(([v, l]) => '<option value="' + v + '"' + (expState.status === v ? " selected" : "") + '>' + l + '</option>').join("") + '</select>' +
+            '<button type="button" class="btn btn-sm btn-ghost" id="expClearBtn">Limpiar</button>' +
+          '</section>' +
+          '<div class="explorer-meta">' +
+            '<span id="expCountLabel">Mostrando <strong>' + filtered.length + '</strong> de ' + allQuestions.length + ' preguntas</span>' +
+            '<button type="button" class="btn btn-accent btn-sm" id="btnPracticeFiltered"' + (filtered.length === 0 ? " disabled" : "") + '>' + ICONS.play + ' Practicar estas ' + filtered.length + ' preguntas</button>' +
+          '</div>' +
+          '<div id="expResultsContainer">' + renderExplorerListHtml(filtered) + '</div>';
+
+        function refreshList() {
+          const list = getExplorerFiltered();
+          document.getElementById("expCountLabel").innerHTML = 'Mostrando <strong>' + list.length + '</strong> de ' + allQuestions.length + ' preguntas';
+          const pf = document.getElementById("btnPracticeFiltered");
+          pf.disabled = list.length === 0;
+          pf.innerHTML = ICONS.play + ' Practicar estas ' + list.length + ' preguntas';
+          const box = document.getElementById("expResultsContainer");
+          box.innerHTML = renderExplorerListHtml(list);
+          bindCards(box);
+        }
+
+        function bindCards(c) {
+          c.querySelectorAll("[data-exp-toggle]").forEach(b => b.addEventListener("click", () => {
+            const id = b.getAttribute("data-exp-toggle");
+            if (expState.expandedIds.has(id)) expState.expandedIds.delete(id); else expState.expandedIds.add(id);
+            refreshList();
+          }));
+          c.querySelectorAll("[data-exp-reveal]").forEach(b => b.addEventListener("click", () => {
+            const id = b.getAttribute("data-exp-reveal");
+            if (expState.revealedIds.has(id)) expState.revealedIds.delete(id); else expState.revealedIds.add(id);
+            refreshList();
+          }));
+          bindCopyNoteButtons(c);
+          bindNotesEditors(c);
+        }
+
+        document.getElementById("expSearchInput").addEventListener("input", (e) => { expState.query = e.target.value; refreshList(); });
+        document.getElementById("expBankSelect").addEventListener("change", (e) => { expState.bankId = e.target.value; refreshList(); });
+        const domSel = document.getElementById("expDomainSelect");
+        if (domSel) domSel.addEventListener("change", (e) => { expState.domain = e.target.value; refreshList(); });
+        document.getElementById("expStatusSelect").addEventListener("change", (e) => { expState.status = e.target.value; refreshList(); });
+        document.getElementById("expClearBtn").addEventListener("click", () => { expState.query = ""; expState.bankId = "all"; expState.domain = "all"; expState.status = "all"; renderExplorer(); });
+        document.getElementById("btnPracticeFiltered").addEventListener("click", () => {
+          const list = getExplorerFiltered();
+          if (list.length === 0) return;
+          openConfigurator("all", { customQuestions: list, mode: "study", countChoice: "all", labelOverride: "Selección filtrada (" + list.length + " preg.)" });
+        });
+        bindCards(document.getElementById("expResultsContainer"));
+      }
+
+      // ---------- Render Quiz ----------
+      function renderQuiz() {
+        const sess = activeSession;
+        const idx = sess.currentIndex;
+        const total = sess.items.length;
+        const item = sess.items[idx];
+        const q = questionById.get(item.questionId);
+        if (!q) { goHome(); return; }
+
+        const isStudy = sess.feedbackStyle === "study";
+        const isChecked = isStudy && item.checked;
+        const isMulti = q.selectCount > 1;
+        const progressPct = total > 0 ? Math.round(((idx + 1) / total) * 100) : 0;
+        const struckKeys = Array.isArray(item.struckKeys) ? item.struckKeys : [];
+
+        const optMap = new Map(q.options.map(o => [o.key, o]));
+        const orderedOpts = (Array.isArray(item.optionOrder) && item.optionOrder.length === q.options.length)
+          ? item.optionOrder.map(k => optMap.get(k)).filter(Boolean)
+          : q.options;
+
+        const timerDisplay = (sess.timerType === "countdown" && sess.countdownTotal > 0)
+          ? formatDuration(Math.max(0, sess.countdownTotal - sess.elapsedSeconds))
+          : formatDuration(sess.elapsedSeconds);
+        const timerUrgent = sess.timerType === "countdown" && !sess.paused && (sess.countdownTotal - sess.elapsedSeconds) <= 60;
+
+        const optionsHtml = orderedOpts.map(opt => {
+          const isSel = item.selectedKeys.includes(opt.key);
+          const isCorr = q.correctKeys.includes(opt.key);
+          const isStruck = struckKeys.includes(opt.key) && !isChecked;
+          const cls = ["option-btn"];
+          let tag = "";
+          if (isChecked) {
+            if (isCorr) { cls.push("reveal-correct"); tag = '<span class="badge badge-success option-tag">' + (isSel ? "Tu resp. · Correcta" : "Correcta") + '</span>'; }
+            else if (isSel) { cls.push("reveal-wrong"); tag = '<span class="badge badge-danger option-tag">Tu respuesta</span>'; }
+          } else if (isSel) cls.push("selected");
+
+          return (
+            '<div class="option-row ' + (isStruck ? "struck" : "") + '">' +
+              '<button type="button" class="' + cls.join(" ") + '" data-opt-key="' + escapeHtml(opt.key) + '"' + (isChecked ? " disabled" : "") + ' aria-pressed="' + (isSel ? "true" : "false") + '" title="' + (isChecked ? "" : "Clic derecho para tachar distractor") + '">' +
+                '<span class="keycap">' + escapeHtml(opt.key) + '</span>' +
+                '<span class="option-text">' + escapeHtml(opt.text) + '</span>' +
+                tag +
+              '</button>' +
+              '<button type="button" class="strike-btn ' + (isStruck ? "active" : "") + '" data-strike-key="' + escapeHtml(opt.key) + '"' + (isChecked ? " disabled" : "") + ' title="' + (isStruck ? "Restaurar opción" : "Tachar distractor") + '" aria-label="' + (isStruck ? "Restaurar opción " : "Tachar opción ") + escapeHtml(opt.key) + '">' + ICONS.x + '</button>' +
+            '</div>'
+          );
+        }).join("");
+
+        const dkCls = ["option-btn", "dontknow-opt"];
+        let dkTag = "";
+        if (isChecked && item.isDontKnow) { dkCls.push("reveal-dontknow"); dkTag = '<span class="badge badge-dontknow option-tag">Marcada</span>'; }
+        else if (item.isDontKnow) dkCls.push("selected");
+
+        const dontKnowHtml =
+          '<button type="button" class="' + dkCls.join(" ") + '" id="btnDontKnowOpt"' + (isChecked ? " disabled" : "") + ' aria-pressed="' + (item.isDontKnow ? "true" : "false") + '">' +
+            '<span class="keycap" style="display:grid;place-items:center;">' + ICONS.helpCircle + '</span>' +
+            '<span class="option-text"><strong>No lo sé</strong> <span style="color:var(--text-muted);font-size:0.82rem;">— Se guarda en la cola de repaso separada de los fallos</span></span>' +
+            dkTag +
+          '</button>';
+
+        let feedbackHtml = "";
+        if (isChecked) {
+          const outcome = item.outcome || evaluateOutcome(q, item.selectedKeys, item.isDontKnow);
+          const correctStr = q.correctKeys.join(", ");
+          const outcomeCls = outcome === "correct" ? "outcome-correct" : (outcome === "dontknow" ? "outcome-dontknow" : "outcome-wrong");
+          if (outcome === "correct") {
+            feedbackHtml = '<div class="feedback-bar correct">' + ICONS.checkCircle + '<div><strong>Correcta</strong> <span>· Respuesta: ' + escapeHtml(correctStr) + '</span></div></div>';
+          } else if (outcome === "dontknow") {
+            feedbackHtml = '<div class="feedback-bar dontknow">' + ICONS.helpCircle + '<div><strong>Marcada como «No lo sé»</strong> <span>· Respuesta correcta: ' + escapeHtml(correctStr) + '</span></div></div>';
+          } else {
+            feedbackHtml = '<div class="feedback-bar wrong">' + ICONS.xCircle + '<div><strong>Incorrecta</strong> <span>· Elegiste ' + escapeHtml(item.selectedKeys.join(", ")) + ' · Correcta: ' + escapeHtml(correctStr) + '</span></div></div>';
+          }
+          feedbackHtml += renderExplanationBoxHtml(q, outcomeCls, "Explicación del profe");
+          feedbackHtml += renderNotesEditorHtml(q.id, false);
+        }
+
+        const pillsHtml = sess.items.map((it, i) => {
+          const cls = ["q-pill"];
+          if (i === idx) cls.push("current");
+          if (it.flagged) cls.push("flagged");
+          if (isStudy && it.checked) cls.push(it.outcome);
+          else if (it.isDontKnow) cls.push("dontknow");
+          else if (it.selectedKeys && it.selectedKeys.length > 0) cls.push("answered");
+          return '<button type="button" class="' + cls.join(" ") + '" data-jump-idx="' + i + '" aria-label="Pregunta ' + (i + 1) + '">' + (i + 1) + '</button>';
+        }).join("");
+
+        const answeredCount = sess.items.filter(it => it.isDontKnow || (it.selectedKeys && it.selectedKeys.length > 0)).length;
+        const canHint = isStudy && !!q.hint;
+
+        const cardBody = sess.paused
+          ? '<div class="paused-box"><span style="color:var(--accent);">' + ICONS.pause + '</span><h2 style="margin:0;font-size:1.15rem;">Tanda en pausa</h2><p style="margin:0;color:var(--text-muted);font-size:0.87rem;">El temporizador está detenido. Reanuda cuando quieras continuar.</p><button type="button" class="btn btn-accent" id="btnResumeOverlay">' + ICONS.play + ' Reanudar</button></div>'
+          : '<div class="q-top">' +
+              '<div class="badges-row">' +
+                '<span class="badge">' + escapeHtml(q.bankShortName) + ' #' + q.number + '</span>' +
+                (isChecked && q.domain ? renderDomainBadge(q.domain) : '') +
+                (!isChecked && q.category ? '<span class="badge badge-neutral">' + escapeHtml(q.category) + '</span>' : '') +
+              '</div>' +
+              '<div class="q-tools">' +
+                (canHint ? '<button type="button" class="btn btn-sm btn-outline" id="btnToggleHint">' + ICONS.bulb + ' ' + (item.showHint ? "Ocultar pista" : "Pista del profe") + '</button>' : '') +
+                '<button type="button" class="btn btn-sm ' + (item.flagged ? "badge-accent" : "btn-outline") + '" id="btnFlagQ" style="' + (item.flagged ? "padding:6px 11px;border-radius:8px;font-size:0.8rem;" : "") + '">' + (item.flagged ? ICONS.flagFilled : ICONS.flag) + ' ' + (item.flagged ? "Marcada" : "Marcar") + '</button>' +
+              '</div>' +
+            '</div>' +
+            (q.title && q.title !== ("Question " + q.number) && q.title !== ("Pregunta " + q.number) ? '<div class="q-title">' + escapeHtml(q.title) + '</div>' : '') +
+            (isMulti ? '<div class="select-hint">Selecciona ' + q.selectCount + ' respuestas · ' + (item.isDontKnow ? "No lo sé" : item.selectedKeys.length + " / " + q.selectCount) + '</div>' : '') +
+            (canHint && item.showHint ? '<div class="callout"><div class="callout-head"><span class="callout-title">' + ICONS.bulb + ' Pista del profe</span></div><p style="margin:0;">' + renderInlineMd(q.hint) + '</p></div>' : '') +
+            renderQuestionStemHtml(q, true, "btnCopyCode") +
+            '<div class="options-list">' + optionsHtml + dontKnowHtml + '</div>' +
+            '<div class="inline-hint" role="status">' + escapeHtml(inlineHintMsg) + '</div>' +
+            feedbackHtml +
+            '<div class="q-footer">' +
+              '<div class="nav-group">' +
+                '<button type="button" class="btn btn-outline" id="btnPrevQ"' + (idx === 0 ? " disabled" : "") + '>' + ICONS.arrowLeft + ' Anterior</button>' +
+                '<button type="button" class="btn btn-outline" id="btnNextQ"' + (idx === total - 1 ? " disabled" : "") + '>Siguiente ' + ICONS.arrowRight + '</button>' +
+              '</div>' +
+              '<div class="nav-group">' +
+                (isStudy && !isChecked ? '<button type="button" class="btn btn-accent" id="btnCheckQ">' + ICONS.check + ' Comprobar</button>' : '') +
+                '<button type="button" class="btn ' + (isStudy && !isChecked ? "btn-outline" : "btn-accent") + '" id="btnFinishQ">Finalizar tanda</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="shortcuts-bar">' +
+              '<span>Atajos:</span>' +
+              '<span><kbd>A</kbd>-<kbd>E</kbd>/<kbd>1</kbd>-<kbd>5</kbd> elegir</span>' +
+              '<span><kbd>N</kbd> no lo sé</span>' +
+              '<span><kbd>F</kbd> marcar</span>' +
+              (canHint ? '<span><kbd>H</kbd> pista</span>' : '') +
+              '<span><kbd>&larr;</kbd><kbd>&rarr;</kbd> navegar</span>' +
+              (isStudy ? '<span><kbd>Enter</kbd> comprobar</span>' : '') +
+              '<span>Clic derecho tachar</span>' +
+            '</div>';
+
+        appMain.innerHTML =
+          '<section class="surface quiz-subbar">' +
+            '<div class="quiz-subbar-inner">' +
+              '<div class="quiz-meta">' +
+                '<span class="quiz-bank-name">' + escapeHtml(sess.bankName) + '</span>' +
+                '<span class="badge">' + modeLabel(sess.mode) + '</span>' +
+                '<span class="badge badge-neutral">' + (idx + 1) + ' / ' + total + '</span>' +
+              '</div>' +
+              '<div class="quiz-controls">' +
+                '<div class="timer-pill ' + (sess.paused ? "paused" : "") + (timerUrgent ? " urgent" : "") + '" id="quizTimerBox">' +
+                  ICONS.clock + '<span id="quizTimerText">' + timerDisplay + '</span>' +
+                  '<button type="button" class="btn btn-icon btn-ghost" id="btnTogglePause" style="width:24px;height:24px;" title="' + (sess.paused ? "Reanudar" : "Pausar") + '" aria-label="' + (sess.paused ? "Reanudar" : "Pausar") + '">' + (sess.paused ? ICONS.play : ICONS.pause) + '</button>' +
+                '</div>' +
+                '<button type="button" class="btn btn-sm btn-outline" id="btnExitQuiz">Salir / Guardar</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="slim-progress"><div class="slim-progress-fill" style="width:' + progressPct + '%"></div></div>' +
+          '</section>' +
+
+          '<div class="quiz-layout">' +
+            '<article class="surface question-card">' + cardBody + '</article>' +
+            '<aside class="surface nav-panel" aria-label="Navegador de preguntas">' +
+              '<div class="nav-panel-head"><span>Preguntas</span><span style="color:var(--text-muted);">' + answeredCount + '/' + total + '</span></div>' +
+              '<div class="q-grid">' + pillsHtml + '</div>' +
+              '<div class="nav-legend">' +
+                '<span><i class="swatch"></i> Sin resp.</span>' +
+                '<span><i class="swatch answered"></i> Respondida</span>' +
+                (isStudy ? '<span><i class="swatch correct"></i> Acertada</span><span><i class="swatch wrong"></i> Fallada</span>' : '') +
+                '<span><i class="swatch dontknow"></i> No lo sé</span>' +
+                '<span><i class="swatch flagged"></i> Marcada</span>' +
+              '</div>' +
+            '</aside>' +
+          '</div>';
+
+        document.getElementById("btnExitQuiz").addEventListener("click", () => promptExitQuiz());
+        document.getElementById("btnTogglePause").addEventListener("click", () => { sess.paused = !sess.paused; persistInProgress(); renderQuiz(); });
+        const resOv = document.getElementById("btnResumeOverlay");
+        if (resOv) resOv.addEventListener("click", () => { sess.paused = false; persistInProgress(); renderQuiz(); });
+
+        if (!sess.paused) {
+          document.getElementById("btnFlagQ").addEventListener("click", toggleFlagCurrent);
+          const btnHint = document.getElementById("btnToggleHint");
+          if (btnHint) btnHint.addEventListener("click", toggleHintCurrent);
+          document.getElementById("btnDontKnowOpt").addEventListener("click", toggleDontKnow);
+          document.getElementById("btnPrevQ").addEventListener("click", () => navigateQuestion(idx - 1));
+          document.getElementById("btnNextQ").addEventListener("click", () => navigateQuestion(idx + 1));
+          document.getElementById("btnFinishQ").addEventListener("click", promptFinishSession);
+          const btnCheck = document.getElementById("btnCheckQ");
+          if (btnCheck) btnCheck.addEventListener("click", checkCurrentQuestion);
+          const btnCopyCode = document.getElementById("btnCopyCode");
+          if (btnCopyCode) btnCopyCode.addEventListener("click", () => copyToClipboard(q.codeBlock, "Código copiado."));
+          appMain.querySelectorAll("[data-opt-key]").forEach(btn => {
+            const k = btn.getAttribute("data-opt-key");
+            btn.addEventListener("click", () => toggleNormalOption(k));
+            btn.addEventListener("contextmenu", (e) => { if (isChecked) return; e.preventDefault(); toggleStrikeOption(k); });
+          });
+          appMain.querySelectorAll("[data-strike-key]").forEach(btn => btn.addEventListener("click", () => toggleStrikeOption(btn.getAttribute("data-strike-key"))));
+          bindCopyNoteButtons(appMain);
+          bindNotesEditors(appMain);
+        }
+        appMain.querySelectorAll("[data-jump-idx]").forEach(b => b.addEventListener("click", () => navigateQuestion(Number(b.getAttribute("data-jump-idx")))));
+      }
+
+      // ---------- Render Results ----------
+      function renderResults() {
+        const att = viewingAttempt;
+        const pass = att.scorePct >= PASS_THRESHOLD;
+        const r = 58, circ = 2 * Math.PI * r;
+        const off = circ - (Math.max(0, Math.min(100, att.scorePct)) / 100) * circ;
+        const ringColor = pass ? "var(--success)" : "var(--danger)";
+
+        const wrongPlusDk = att.items.filter(it => it.outcome === "wrong" || it.outcome === "dontknow");
+        const flaggedCount = att.items.filter(it => it.flagged).length;
+
+        const filtered = att.items.filter(it => {
+          if (reviewFilter === "all") return true;
+          if (reviewFilter === "flagged") return !!it.flagged;
+          return it.outcome === reviewFilter;
+        });
+
+        const tabs = [
+          { id: "all", label: "Todas", count: att.items.length },
+          { id: "wrong", label: "Falladas", count: att.wrong },
+          { id: "dontknow", label: "No lo sé", count: att.dontknow },
+          { id: "correct", label: "Acertadas", count: att.correct }
+        ];
+        if (att.unanswered > 0) tabs.push({ id: "unanswered", label: "Sin responder", count: att.unanswered });
+        if (flaggedCount > 0) tabs.push({ id: "flagged", label: "Marcadas", count: flaggedCount });
+
+        const cardsHtml = filtered.length === 0
+          ? '<div class="surface empty-state"><strong>Sin preguntas en este filtro</strong><p>Selecciona otra pestaña arriba.</p></div>'
+          : filtered.map(it => {
+              const q = questionById.get(it.questionId);
+              if (!q) return '<article class="surface review-card"><p style="color:var(--text-muted);margin:0;">Pregunta ' + escapeHtml(it.questionId) + ' no encontrada.</p></article>';
+              const statusBadge =
+                it.outcome === "correct" ? '<span class="badge badge-success">Acertada</span>' :
+                it.outcome === "wrong" ? '<span class="badge badge-danger">Fallada</span>' :
+                it.outcome === "dontknow" ? '<span class="badge badge-dontknow">No lo sé</span>' :
+                '<span class="badge badge-neutral">Sin responder</span>';
+              const oCls = it.outcome === "correct" ? "outcome-correct" : (it.outcome === "dontknow" ? "outcome-dontknow" : (it.outcome === "wrong" ? "outcome-wrong" : ""));
+              const optMap = new Map(q.options.map(o => [o.key, o]));
+              const ordered = (Array.isArray(it.optionOrder) && it.optionOrder.length === q.options.length) ? it.optionOrder.map(k => optMap.get(k)).filter(Boolean) : q.options;
+
+              const optsHtml = ordered.map(opt => {
+                const isCorr = q.correctKeys.includes(opt.key);
+                const isPick = Array.isArray(it.selectedKeys) && it.selectedKeys.includes(opt.key);
+                const cls = ["review-opt"];
+                const tags = [];
+                if (isCorr) { cls.push("is-correct"); tags.push('<span class="badge badge-success">Correcta</span>'); }
+                if (isPick && !isCorr) { cls.push("is-wrong-pick"); tags.push('<span class="badge badge-danger">Tu respuesta</span>'); }
+                else if (isPick && isCorr) tags.push('<span class="badge badge-success">Elegida</span>');
+                return '<div class="' + cls.join(" ") + '"><span class="review-opt-key">' + escapeHtml(opt.key) + '</span><span class="review-opt-text">' + escapeHtml(opt.text) + '</span>' + (tags.length ? '<span class="review-opt-tags">' + tags.join("") + '</span>' : '') + '</div>';
+              }).join("");
+
+              const dkRow = it.isDontKnow
+                ? '<div class="review-opt is-dontknow-pick"><span class="review-opt-key" style="display:grid;place-items:center;">' + ICONS.helpCircle + '</span><span class="review-opt-text"><strong>No lo sé</strong></span><span class="review-opt-tags"><span class="badge badge-dontknow">Marcada</span></span></div>'
+                : '';
+
+              return (
+                '<article class="surface review-card">' +
+                  '<div class="review-head">' +
+                    '<div class="badges-row">' +
+                      '<span class="badge">' + escapeHtml(q.bankShortName) + ' #' + q.number + '</span>' +
+                      (q.domain ? renderDomainBadge(q.domain) : '') +
+                      (it.flagged ? '<span class="badge badge-accent">' + ICONS.flagFilled + ' Marcada</span>' : '') +
+                    '</div>' +
+                    statusBadge +
+                  '</div>' +
+                  (q.title && q.title !== ("Question " + q.number) && q.title !== ("Pregunta " + q.number) ? '<div class="q-title">' + escapeHtml(q.title) + '</div>' : '') +
+                  renderQuestionStemHtml(q, true, "") +
+                  '<div class="review-options">' + optsHtml + dkRow + '</div>' +
+                  renderExplanationBoxHtml(q, oCls, "Explicación del profe") +
+                  renderNotesEditorHtml(q.id, false) +
+                '</article>'
+              );
+            }).join("");
+
+        appMain.innerHTML =
+          '<section class="surface results-hero">' +
+            '<div class="donut-wrap">' +
+              '<svg viewBox="0 0 140 140" aria-hidden="true">' +
+                '<circle cx="70" cy="70" r="' + r + '" fill="none" stroke="var(--surface-3)" stroke-width="10"></circle>' +
+                '<circle cx="70" cy="70" r="' + r + '" fill="none" stroke="' + ringColor + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"></circle>' +
+              '</svg>' +
+              '<div class="donut-center"><span class="donut-pct" style="color:' + (pass ? "var(--success-text)" : "var(--danger-text)") + '">' + att.scorePct + '%</span><span class="donut-sub">' + att.correct + ' / ' + att.total + '</span></div>' +
+            '</div>' +
+            '<div class="results-body">' +
+              '<div class="badges-row">' +
+                '<span class="badge ' + (pass ? "badge-success" : "badge-danger") + '">' + (pass ? "Aprobado (≥" + PASS_THRESHOLD + "%)" : "Por debajo del umbral (<" + PASS_THRESHOLD + "%)") + '</span>' +
+                '<span class="badge">' + modeLabel(att.mode) + '</span>' +
+                (viewingAttemptIsHistorical ? '<span class="badge badge-neutral">Revisión histórica</span>' : '') +
+              '</div>' +
+              '<h2>' + escapeHtml(att.bankName) + '</h2>' +
+              '<div class="results-meta">' + escapeHtml(formatDateTime(att.timestamp)) + ' · Tiempo: ' + formatDuration(att.elapsedSeconds) + '</div>' +
+              '<div class="threshold-wrap">' +
+                '<div class="threshold-track"><div class="threshold-fill" style="width:' + Math.min(100, att.scorePct) + '%;background:' + ringColor + ';"></div><div class="threshold-mark" title="Umbral 72%"></div></div>' +
+                '<div class="threshold-caption"><span>0%</span><span>Umbral SAA-C03: 72% (720/1000)</span><span>100%</span></div>' +
+              '</div>' +
+              '<div class="results-metrics">' +
+                '<div class="res-metric correct"><strong>' + att.correct + '</strong><span>Acertadas</span></div>' +
+                '<div class="res-metric wrong"><strong>' + att.wrong + '</strong><span>Falladas</span></div>' +
+                '<div class="res-metric dontknow"><strong>' + att.dontknow + '</strong><span>No lo sé</span></div>' +
+                (att.unanswered > 0 ? '<div class="res-metric"><strong>' + att.unanswered + '</strong><span>Sin responder</span></div>' : '') +
+                '<div class="res-metric"><strong>' + formatDuration(att.elapsedSeconds) + '</strong><span>Tiempo</span></div>' +
+              '</div>' +
+              '<div class="results-actions">' +
+                '<button type="button" class="btn btn-accent" id="btnRetryMissed"' + (wrongPlusDk.length === 0 ? " disabled" : "") + '>' + ICONS.refresh + ' Repetir fallos y «No lo sé» (' + wrongPlusDk.length + ')</button>' +
+                '<button type="button" class="btn btn-outline" id="btnCopyAttemptMd">' + ICONS.copy + ' Copiar resumen MD</button>' +
+                '<button type="button" class="btn btn-outline" id="btnResultsHome">' + ICONS.arrowLeft + ' Volver al inicio</button>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+
+          '<section>' +
+            '<div class="section-head"><div><h3 class="section-title">Revisión detallada</h3><p class="section-sub">Consulta cada explicación, copia apuntes a Markdown o añade notas propias.</p></div></div>' +
+            '<div class="filter-tabs" role="tablist">' +
+              tabs.map(t => '<button type="button" role="tab" aria-selected="' + (reviewFilter === t.id ? "true" : "false") + '" class="filter-tab ' + (reviewFilter === t.id ? "active" : "") + '" data-filter="' + t.id + '">' + t.label + ' <span style="opacity:0.65;">(' + t.count + ')</span></button>').join("") +
+            '</div>' +
+            '<div class="review-list">' + cardsHtml + '</div>' +
+          '</section>';
+
+        document.getElementById("btnResultsHome").addEventListener("click", goHome);
+        document.getElementById("btnCopyAttemptMd").addEventListener("click", () => {
+          copyToClipboard("| Fecha | Bloque / Examen | Puntuación | Porcentaje | Observaciones |\n| :--- | :--- | :---: | :---: | :--- |\n" + buildAttemptMarkdown(att), "Fila Markdown copiada.");
+        });
+        document.getElementById("btnRetryMissed").addEventListener("click", () => {
+          const pool = wrongPlusDk.map(it => questionById.get(it.questionId)).filter(Boolean);
+          if (pool.length === 0) { showToast("No hay preguntas para repetir.", "error"); return; }
+          openConfigurator(bankById.has(att.bankId) ? att.bankId : "all", { reviewMode: true, customQuestions: pool, labelOverride: "Repaso de tanda – " + att.bankName });
+        });
+        appMain.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => { reviewFilter = b.getAttribute("data-filter"); renderResults(); }));
+        bindCopyNoteButtons(appMain);
+        bindNotesEditors(appMain);
+      }
+
+      // ---------- Global Events ----------
+      btnThemeToggle.addEventListener("click", toggleTheme);
+      btnHomeLogo.addEventListener("click", () => { if (currentView === "quiz" && activeSession) promptExitQuiz(goHome); else goHome(); });
+      navTabHome.addEventListener("click", () => { if (currentView === "quiz" && activeSession) promptExitQuiz(goHome); else goHome(); });
+      navTabExplorer.addEventListener("click", () => { if (currentView === "quiz" && activeSession) promptExitQuiz(goExplorer); else goExplorer(); });
+      importFileInput.addEventListener("change", (e) => handleImportFile(e.target.files && e.target.files[0]));
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalRoot.innerHTML !== "") { closeModal(); return; }
+        if (currentView !== "quiz" || !activeSession || activeSession.paused || modalRoot.innerHTML !== "") return;
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        const item = activeSession.items[activeSession.currentIndex];
+        const q = questionById.get(item.questionId);
+        if (!q) return;
+
+        const key = e.key.toLowerCase();
+        if (e.key === "ArrowLeft") { e.preventDefault(); navigateQuestion(activeSession.currentIndex - 1); return; }
+        if (e.key === "ArrowRight") { e.preventDefault(); navigateQuestion(activeSession.currentIndex + 1); return; }
+        if (key === "f") { e.preventDefault(); toggleFlagCurrent(); return; }
+        if (key === "n") { e.preventDefault(); toggleDontKnow(); return; }
+        if (key === "h" && activeSession.feedbackStyle === "study" && q.hint) { e.preventDefault(); toggleHintCurrent(); return; }
+        if (e.key === "Enter" && activeSession.feedbackStyle === "study" && !item.checked && tag !== "button") { e.preventDefault(); checkCurrentQuestion(); return; }
+
+        const num = parseInt(key, 10);
+        if (num >= 1 && num <= 9) {
+          const order = (Array.isArray(item.optionOrder) && item.optionOrder.length === q.options.length) ? item.optionOrder : q.options.map(o => o.key);
+          if (order[num - 1]) { e.preventDefault(); toggleNormalOption(order[num - 1]); }
+          return;
+        }
+        const upper = key.toUpperCase();
+        if (upper.length === 1 && q.options.some(o => o.key.toUpperCase() === upper)) {
+          e.preventDefault();
+          const match = q.options.find(o => o.key.toUpperCase() === upper);
+          if (match) toggleNormalOption(match.key);
+        }
+      });
+
+      window.addEventListener("beforeunload", () => { if (currentView === "quiz" && activeSession) persistInProgress(); });
+
+      applyTheme(state.theme);
+      initData();
+      render();
+    })();
+  </script>
+</body>
+</html>
